@@ -121,7 +121,7 @@ export default function OurJourneyPage({ onNavigate }) {
         <div className="container">
           <div className="journey-cta">
             <div className="journey-cta__text">
-              <h2 className="journey-cta__title">The Journey Continues…</h2>
+              <h2 className="journey-cta__title">The Journey Continues...</h2>
               <p className="journey-cta__sub">
                 Together, we are building a world where every ability has the
                 opportunity to thrive.
@@ -134,12 +134,17 @@ export default function OurJourneyPage({ onNavigate }) {
                 onClick={() => onNavigate('events')}
               />
             </div>
-            <img
-              src={ASSETS.shared.cloudWave}
-              alt=""
-              className="journey-cta__wave"
+            <svg
+              className="journey-cta__cloud"
+              viewBox="0 0 800 60"
+              preserveAspectRatio="none"
               aria-hidden="true"
-            />
+            >
+              <path
+                d="M0,60 L0,46 C22,38 42,36 62,42 C88,20 116,10 150,14 C178,17 196,28 214,34 C244,18 272,16 300,22 C326,27 344,35 362,38 C394,26 424,22 456,28 C482,33 502,41 522,46 C554,24 584,18 614,22 C638,25 654,35 670,42 C698,24 726,20 752,26 C774,31 788,42 800,52 L800,60 Z"
+                fill="var(--bg-page, #fdfdfd)"
+              />
+            </svg>
           </div>
         </div>
       </section>

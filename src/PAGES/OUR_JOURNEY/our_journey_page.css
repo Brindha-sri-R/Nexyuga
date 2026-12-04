@@ -267,13 +267,13 @@
 
 .journey-cta {
   position: relative;
-  min-height: 175px;
+  min-height: 180px;
   background: var(--green-primary);
   border-radius: 16px;
-  padding: 32px clamp(20px, 3.5vw, 32px) 84px;
+  padding: 32px clamp(20px, 3.5vw, 36px) 84px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 24px;
   flex-wrap: wrap;
   overflow: hidden;
@@ -304,18 +304,19 @@
 .journey-cta__action {
   position: relative;
   z-index: 1;
+  padding-top: 8px;
 }
 
-.journey-cta__wave {
+.journey-cta__cloud {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 50%;
   bottom: -1px;
-  width: 100%;
+  transform: translateX(-50%);
+  width: 80%;
   height: 54px;
-  object-fit: fill;
   display: block;
   pointer-events: none;
+  z-index: 0;
 }
 
 @media (max-width: 960px) {
@@ -337,5 +338,12 @@
 @media (max-width: 560px) {
   .timeline-grid {
     grid-template-columns: 1fr;
+  }
+  .journey-cta {
+    padding-bottom: 68px;
+  }
+  .journey-cta__cloud {
+    width: 94%;
+    height: 40px;
   }
 }
