@@ -2,8 +2,10 @@ import ActionButton from '../../COMPONENTS/action_button';
 import {
   BookOpenIcon,
   BrailleIcon,
+  CalendarIcon,
   CompassIcon,
   HeadphonesIcon,
+  StarburstDecor,
 } from '../../COMPONENTS/icons';
 import Marquee from '../../COMPONENTS/marquee';
 import PillBadge from '../../COMPONENTS/pill_badge';
@@ -127,11 +129,23 @@ export default function EventsPage({ onNavigate }) {
 
       {/* Our Sponsors */}
       <section className="events-section">
-        <div className="container">
+        <div className="container sponsors-wrap">
+          <div className="sponsors-top-bars" aria-hidden="true">
+            <span className="sponsors-top-bars__sm" />
+            <span className="sponsors-top-bars__lg" />
+          </div>
+
+          <div className="sponsors-bottom-star" aria-hidden="true">
+            <StarburstDecor size={72} color="#164021" />
+          </div>
+
           <div className="sponsors-card">
             <div className="sponsors-card__blob" aria-hidden="true" />
             <div className="sponsors-card__lead">
-              <div className="sponsors-card__date">25.06.2026</div>
+              <div className="sponsors-card__date">
+                <CalendarIcon size={16} color="#2E5E3B" />
+                <span>25.06.2026</span>
+              </div>
               <div className="sponsors-card__heading-row">
                 <span className="sponsors-card__brand">VYUGA</span>
                 <h2 className="sponsors-card__title">Ability Carnival &apos;26</h2>

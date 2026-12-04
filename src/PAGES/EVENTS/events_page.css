@@ -161,8 +161,41 @@
 }
 
 /* Sponsors Card */
+.sponsors-wrap {
+  position: relative;
+}
+
+.sponsors-top-bars {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.sponsors-top-bars__sm {
+  width: 12px;
+  height: 10px;
+  background: var(--green-primary);
+}
+
+.sponsors-top-bars__lg {
+  width: 56px;
+  height: 10px;
+  background: var(--green-primary);
+}
+
+.sponsors-bottom-star {
+  position: absolute;
+  left: 24px;
+  bottom: -24px;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .sponsors-card {
   position: relative;
+  z-index: 1;
   background: var(--green-primary);
   border-radius: 36px;
   box-shadow: var(--shadow-sponsor-card);
@@ -248,7 +281,6 @@
 .sponsors-card__logos {
   display: flex;
   align-items: center;
-  gap: 14px;
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -264,6 +296,11 @@
   justify-content: center;
   padding: 12px;
   overflow: hidden;
+  margin-left: -6px;
+}
+
+.sponsors-card__logo-circle:first-child {
+  margin-left: 0;
 }
 
 .sponsors-card__logo-circle img {

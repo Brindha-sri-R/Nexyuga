@@ -178,3 +178,30 @@ export function CompassIcon({ size = 24, color = '#2E5E3B' }) {
     </svg>
   );
 }
+
+export function CalendarIcon({ size = 16, color = '#2E5E3B' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" stroke={color} strokeWidth="1.8" />
+      <path d="M8 2.5V6M16 2.5V6M3 9.5H21" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+      <rect x="7" y="13" width="3" height="3" rx="0.6" fill={color} />
+    </svg>
+  );
+}
+
+export function StarburstDecor({ size = 76, color = '#164021' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <g fill={color}>
+        <rect x="33" y="4" width="14" height="28" rx="1" />
+        <rect x="33" y="48" width="14" height="28" rx="1" />
+        <rect x="4" y="33" width="28" height="14" rx="1" />
+        <rect x="48" y="33" width="28" height="14" rx="1" />
+        <rect x="33" y="4" width="14" height="28" rx="1" transform="rotate(45 40 40)" />
+        <rect x="33" y="48" width="14" height="28" rx="1" transform="rotate(45 40 40)" />
+        <rect x="4" y="33" width="28" height="14" rx="1" transform="rotate(45 40 40)" />
+        <rect x="48" y="33" width="28" height="14" rx="1" transform="rotate(45 40 40)" />
+      </g>
+    </svg>
+  );
+}
