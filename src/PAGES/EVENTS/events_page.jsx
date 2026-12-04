@@ -203,9 +203,9 @@ export default function EventsPage({ onNavigate }) {
           aria-hidden="true"
         >
           <path
-            d="M-10,165 C150,115 310,145 480,195 C660,248 840,290 1090,325"
+            d="M-10,168 Q230,108 520,192 T1090,315"
             stroke="#2E5E3B"
-            strokeWidth="2.6"
+            strokeWidth="2.8"
           />
         </svg>
         <div className="container vithara-section__inner">
@@ -227,45 +227,12 @@ export default function EventsPage({ onNavigate }) {
               />
             </div>
 
-            <div className="vithara-grid__visual-wrap">
-              <div className="vithara-grid__visual">
-                <SmartImage
-                  src={ASSETS.events.vitharaPreview}
-                  alt="Vithara accessible learning preview"
-                  fallbackLabel="Add /images/vithara-preview.jpg"
-                />
-              </div>
-              <svg
-                className="vithara-book"
-                viewBox="0 0 150 130"
-                fill="none"
-                aria-hidden="true"
-              >
-                <g transform="rotate(-22 75 65)">
-                  <path
-                    d="M14 20 L48 16 L48 106 L14 102 Z"
-                    fill="#D4D4D4"
-                    stroke="#111111"
-                    strokeWidth="2.5"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M48 16 L114 26 L114 114 L48 106 Z"
-                    fill="#E5E5E5"
-                    stroke="#111111"
-                    strokeWidth="2.5"
-                    strokeLinejoin="round"
-                  />
-                  <line
-                    x1="48"
-                    y1="16"
-                    x2="48"
-                    y2="106"
-                    stroke="#9CA3AF"
-                    strokeWidth="2"
-                  />
-                </g>
-              </svg>
+            <div className="vithara-grid__visual">
+              <SmartImage
+                src={ASSETS.events.vitharaPreview}
+                alt="Vithara accessible learning preview"
+                fallbackLabel="Add /images/vithara-preview.jpg"
+              />
             </div>
           </div>
 

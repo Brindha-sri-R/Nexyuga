@@ -397,7 +397,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 72px;
+  top: 64px;
   width: 100%;
   height: 360px;
   pointer-events: none;
@@ -414,21 +414,6 @@
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
   gap: clamp(32px, 5vw, 56px);
-}
-
-.vithara-grid__visual-wrap {
-  position: relative;
-}
-
-.vithara-book {
-  position: absolute;
-  left: -58px;
-  bottom: -22px;
-  width: 138px;
-  height: 120px;
-  z-index: 2;
-  pointer-events: none;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
 }
 
 .vithara-grid__content {
@@ -794,12 +779,6 @@
   .voices-grid,
   .impact-cards {
     grid-template-columns: 1fr;
-  }
-  .vithara-book {
-    left: 8px;
-    bottom: -16px;
-    width: 100px;
-    height: 88px;
   }
   .glimpse-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
