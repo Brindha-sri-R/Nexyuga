@@ -197,13 +197,13 @@ export default function EventsPage({ onNavigate }) {
       <section className="events-section vithara-section">
         <svg
           className="vithara-wave-svg"
-          viewBox="0 0 1080 340"
+          viewBox="0 0 1080 480"
           preserveAspectRatio="none"
           fill="none"
           aria-hidden="true"
         >
           <path
-            d="M-10,168 Q230,108 520,192 T1090,315"
+            d="M-10,296 Q170,256 440,298 T1090,446"
             stroke="#2E5E3B"
             strokeWidth="2.8"
           />
