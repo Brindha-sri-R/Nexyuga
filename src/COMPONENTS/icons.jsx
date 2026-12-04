@@ -262,3 +262,49 @@ export function CameraIcon({ size = 16, color = '#111111' }) {
     </svg>
   );
 }
+
+export function RoadPathIcon({ size = 16, color = '#2F3715' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M15.5 3.5C12.5 5 11.2 7 13.4 9.2C15.8 11.6 15.2 14 10.6 16.5C7.6 18.1 6.8 19.8 7.5 21H3.2C2.4 18.6 4.2 15.8 8.8 13.8C12 12.4 12.6 10.8 10.5 8.8C8.6 7 10.2 4.6 14.5 3.5H15.5Z"
+        fill={color}
+      />
+    </svg>
+  );
+}
+
+export function TrophyIcon({ size = 22, color = '#164021' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M7 4H17V10C17 12.76 14.76 15 12 15C9.24 15 7 12.76 7 10V4Z"
+        stroke={color}
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7 6H4.5C3.67 6 3 6.67 3 7.5V8.5C3 10.43 4.57 12 6.5 12H7M17 6H19.5C20.33 6 21 6.67 21 7.5V8.5C21 10.43 19.43 12 17.5 12H17"
+        stroke={color}
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <path d="M12 15V19M8.5 19.5H15.5" stroke={color} strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function CpuChipIcon({ size = 22, color = '#164021' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="6" y="6" width="12" height="12" rx="2" stroke={color} strokeWidth="1.7" />
+      <rect x="9.5" y="9.5" width="5" height="5" rx="0.8" stroke={color} strokeWidth="1.5" />
+      <path
+        d="M9 3V6M12 3V6M15 3V6M9 18V21M12 18V21M15 18V21M3 9H6M3 12H6M3 15H6M18 9H21M18 12H21M18 15H21"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}

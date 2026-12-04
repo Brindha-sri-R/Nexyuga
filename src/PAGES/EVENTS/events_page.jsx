@@ -5,10 +5,13 @@ import {
   CalendarIcon,
   CameraIcon,
   CompassIcon,
+  CpuChipIcon,
   HandshakeIcon,
   HeadphonesIcon,
   PeopleGroupIcon,
+  RoadPathIcon,
   StarburstDecor,
+  TrophyIcon,
 } from '../../COMPONENTS/icons';
 import Marquee from '../../COMPONENTS/marquee';
 import PillBadge from '../../COMPONENTS/pill_badge';
@@ -29,6 +32,12 @@ const VITHARA_ICONS = {
   braille: BrailleIcon,
   audio: HeadphonesIcon,
   independent: CompassIcon,
+};
+
+const IMPACT_ICONS = {
+  inclusion: TrophyIcon,
+  innovation: CpuChipIcon,
+  'independent-education': BookOpenIcon,
 };
 
 export default function EventsPage({ onNavigate }) {
@@ -402,7 +411,10 @@ export default function EventsPage({ onNavigate }) {
       {/* The Impact Ahead */}
       <section className="events-section">
         <div className="container impact-ahead">
-          <PillBadge label="The Impact Ahead" />
+          <PillBadge
+            label="The Impact Ahead"
+            icon={<RoadPathIcon size={16} color="#2F3715" />}
+          />
           <h2 className="impact-ahead__title">
             The Event Ended.
             <br />
@@ -415,15 +427,18 @@ export default function EventsPage({ onNavigate }) {
           </p>
 
           <div className="impact-cards">
-            {IMPACT_PILLARS.map((pillar) => (
-              <article className="impact-card" key={pillar.id}>
-                <div className="impact-card__head">
-                  <span aria-hidden="true">✦</span>
-                  <h3>{pillar.title}</h3>
-                </div>
-                <p className="impact-card__desc">{pillar.description}</p>
-              </article>
-            ))}
+            {IMPACT_PILLARS.map((pillar) => {
+              const IconComp = IMPACT_ICONS[pillar.id] || TrophyIcon;
+              return (
+                <article className="impact-card" key={pillar.id}>
+                  <div className="impact-card__head">
+                    <IconComp size={22} color="#164021" />
+                    <h3>{pillar.title}</h3>
+                  </div>
+                  <p className="impact-card__desc">{pillar.description}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
