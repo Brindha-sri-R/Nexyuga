@@ -3,6 +3,7 @@ import {
   BookOpenIcon,
   BrailleIcon,
   CalendarIcon,
+  CameraIcon,
   CompassIcon,
   HandshakeIcon,
   HeadphonesIcon,
@@ -326,37 +327,73 @@ export default function EventsPage({ onNavigate }) {
       <section className="events-section">
         <div className="container">
           <div className="glimpse-header">
-            <PillBadge label="A Glimpse of Vyuga" />
+            <PillBadge
+              label="A Glimpse of Vyuga"
+              icon={<CameraIcon size={16} color="#111111" />}
+            />
           </div>
 
           <div className="glimpse-bento">
-            {GLIMPSE_PHOTOS.map((photo, idx) => {
-              const spanClass =
-                idx === 0
-                  ? 'glimpse-bento__item--tall'
-                  : idx === 4
-                    ? 'glimpse-bento__item--wide'
-                    : '';
-              return (
+            <div className="glimpse-col">
+              {[0, 1, 2].map((i) => (
                 <div
-                  key={photo.id}
-                  className={`glimpse-bento__item ${spanClass}`}
+                  key={GLIMPSE_PHOTOS[i].id}
+                  className={`glimpse-bento__item glimpse-left-${i + 1}`}
                 >
                   <SmartImage
-                    src={photo.src}
-                    alt={photo.alt}
-                    fallbackLabel={photo.src}
+                    src={GLIMPSE_PHOTOS[i].src}
+                    alt={GLIMPSE_PHOTOS[i].alt}
+                    fallbackLabel={GLIMPSE_PHOTOS[i].src}
                   />
                 </div>
-              );
-            })}
+              ))}
+            </div>
 
-            <div className="glimpse-bento__watermark" aria-hidden="true">
-              <SmartImage
-                src={ASSETS.brand.vyugaWatermark}
-                alt=""
-                fallbackLabel=""
-              />
+            <div className="glimpse-col glimpse-col--center">
+              <div className="glimpse-bento__item glimpse-center-top">
+                <SmartImage
+                  src={GLIMPSE_PHOTOS[3].src}
+                  alt={GLIMPSE_PHOTOS[3].alt}
+                  fallbackLabel={GLIMPSE_PHOTOS[3].src}
+                />
+              </div>
+              <div className="glimpse-center-bottom">
+                {[4, 5].map((i) => (
+                  <div
+                    key={GLIMPSE_PHOTOS[i].id}
+                    className="glimpse-bento__item glimpse-center-sub"
+                  >
+                    <SmartImage
+                      src={GLIMPSE_PHOTOS[i].src}
+                      alt={GLIMPSE_PHOTOS[i].alt}
+                      fallbackLabel={GLIMPSE_PHOTOS[i].src}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div className="glimpse-bento__watermark" aria-hidden="true">
+                <SmartImage
+                  src={ASSETS.brand.vyugaWatermark}
+                  alt=""
+                  fallbackLabel="VYUGA"
+                />
+              </div>
+            </div>
+
+            <div className="glimpse-col">
+              {[6, 7, 8].map((i) => (
+                <div
+                  key={GLIMPSE_PHOTOS[i].id}
+                  className={`glimpse-bento__item glimpse-right-${i - 5}`}
+                >
+                  <SmartImage
+                    src={GLIMPSE_PHOTOS[i].src}
+                    alt={GLIMPSE_PHOTOS[i].alt}
+                    fallbackLabel={GLIMPSE_PHOTOS[i].src}
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>

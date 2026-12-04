@@ -249,3 +249,16 @@ export function PeopleGroupIcon({ size = 16, color = '#2F3715' }) {
     </svg>
   );
 }
+
+export function CameraIcon({ size = 16, color = '#111111' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M9 4.5H15L16.8 7H20C21.1 7 22 7.9 22 9V18.5C22 19.6 21.1 20.5 20 20.5H4C2.9 20.5 2 19.6 2 18.5V9C2 7.9 2.9 7 4 7H7.2L9 4.5Z"
+        fill={color}
+      />
+      <circle cx="12" cy="13.5" r="3.6" fill="#E6FEE6" />
+      <circle cx="12" cy="13.5" r="2" fill={color} />
+    </svg>
+  );
+}

@@ -643,9 +643,54 @@
 .glimpse-bento {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 170px;
-  gap: 16px;
+  grid-template-columns: 1fr 2.25fr 1fr;
+  gap: 24px;
+  min-height: 740px;
+}
+
+.glimpse-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.glimpse-col--center {
+  position: relative;
+}
+
+.glimpse-left-1 {
+  flex: 2.3;
+}
+
+.glimpse-left-2 {
+  flex: 1.3;
+}
+
+.glimpse-left-3 {
+  flex: 1;
+}
+
+.glimpse-center-top {
+  flex: 1;
+}
+
+.glimpse-center-bottom {
+  flex: 1.05;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.glimpse-right-1 {
+  flex: 1;
+}
+
+.glimpse-right-2 {
+  flex: 1.3;
+}
+
+.glimpse-right-3 {
+  flex: 2.4;
 }
 
 .glimpse-bento__item {
@@ -653,6 +698,7 @@
   overflow: hidden;
   background: var(--bg-soft-gray);
   border: 1px solid var(--card-stroke);
+  min-height: 130px;
 }
 
 .glimpse-bento__item img {
@@ -666,22 +712,13 @@
   transform: scale(1.04);
 }
 
-.glimpse-bento__item--tall {
-  grid-row: span 2;
-}
-
-.glimpse-bento__item--wide {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
 .glimpse-bento__watermark {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 49%;
   transform: translate(-50%, -50%);
-  width: 112px;
-  height: 112px;
+  width: 120px;
+  height: 120px;
   border-radius: 9999px;
   background: #ffffff;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
@@ -767,8 +804,11 @@
     grid-template-columns: 1fr;
   }
   .glimpse-bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 160px;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .glimpse-bento__watermark {
+    display: none;
   }
 }
 
@@ -783,8 +823,11 @@
   .carnival-gallery,
   .stats-bar,
   .vithara-features,
-  .glimpse-bento {
+  .glimpse-center-bottom {
     grid-template-columns: 1fr;
+  }
+  .glimpse-bento__item {
+    min-height: 180px;
   }
   .sponsors-card {
     border-radius: 24px;
@@ -806,11 +849,6 @@
   .voices-grid__photo-card {
     width: min(100%, 280px);
     transform: rotate(2deg);
-  }
-  .glimpse-bento__item--tall,
-  .glimpse-bento__item--wide {
-    grid-column: span 1;
-    grid-row: span 1;
   }
 }
 
