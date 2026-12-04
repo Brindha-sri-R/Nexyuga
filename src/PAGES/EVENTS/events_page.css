@@ -219,6 +219,15 @@
   transform: scaleX(1.18);
 }
 
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .sponsors-bottom-star {
   position: absolute;
   left: 24px;
@@ -229,21 +238,17 @@
 
 .sponsors-bottom-star svg {
   display: block;
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-  transform: rotate(0deg);
-}
-
-.sponsors-wrap:hover .sponsors-bottom-star svg,
-.sponsors-bottom-star:hover svg {
-  transform: rotate(90deg);
+  animation: slow-spin 18s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sponsors-top-bars__sm,
   .sponsors-top-bars__lg,
-  .sponsors-bottom-star svg,
   .sponsors-card {
     transition: none;
+  }
+  .sponsors-bottom-star svg {
+    animation: none;
   }
 }
 
