@@ -190,7 +190,24 @@
   left: 24px;
   bottom: -24px;
   z-index: 0;
-  pointer-events: none;
+  pointer-events: auto;
+}
+
+.sponsors-bottom-star svg {
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotate(0deg);
+}
+
+.sponsors-wrap:hover .sponsors-bottom-star svg,
+.sponsors-bottom-star:hover svg {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsors-bottom-star svg {
+    transition: none;
+  }
 }
 
 .sponsors-card {
