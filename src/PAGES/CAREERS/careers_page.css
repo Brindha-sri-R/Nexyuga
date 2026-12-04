@@ -358,12 +358,25 @@
   .positions-controls {
     grid-template-columns: 1fr;
   }
-  .careers-contact__dark-card--tall {
-    min-height: 220px;
+  .careers-contact__visuals {
+    display: none;
   }
 }
 
 @media (max-width: 600px) {
+  .careers-hero {
+    min-height: 520px;
+    padding-top: 64px;
+    padding-bottom: 84px;
+  }
+  .positions-search,
+  .positions-select {
+    height: 52px;
+    font-size: 16px;
+  }
+  .dept-accordion__name {
+    font-size: 17px;
+  }
   .careers-form__row {
     grid-template-columns: 1fr;
   }

@@ -772,7 +772,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 100%;
   }
-  .vithara-features-decor {
+  .vithara-features-decor,
+  .vithara-wave-svg {
     display: none;
   }
   .vithara-grid,
@@ -787,11 +788,39 @@
 }
 
 @media (max-width: 560px) {
+  .events-hero {
+    min-height: 520px;
+    padding-block: 48px;
+  }
+  .events-hero__bg-track-item {
+    width: 320px;
+  }
   .carnival-gallery,
   .stats-bar,
   .vithara-features,
   .glimpse-bento {
     grid-template-columns: 1fr;
+  }
+  .sponsors-card {
+    border-radius: 24px;
+    padding: 28px 20px 72px;
+  }
+  .sponsors-card__logo-circle {
+    width: 58px;
+    height: 58px;
+    padding: 8px;
+  }
+  .sponsors-bottom-star {
+    transform: scale(0.7);
+    left: 6px;
+    bottom: -18px;
+  }
+  .vithara-grid__visual {
+    border-width: 8px;
+  }
+  .voices-grid__photo-card {
+    width: min(100%, 280px);
+    transform: rotate(2deg);
   }
   .glimpse-bento__item--tall,
   .glimpse-bento__item--wide {

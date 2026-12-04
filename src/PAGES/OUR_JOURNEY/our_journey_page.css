@@ -320,9 +320,6 @@
   .beyond-grid {
     grid-template-columns: 1fr;
   }
-  .journey-hero__card {
-    transform: rotate(2deg);
-  }
   .timeline-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -332,11 +329,18 @@
 }
 
 @media (max-width: 560px) {
+  .journey-hero__visual {
+    padding-block: 24px;
+  }
   .timeline-grid {
     grid-template-columns: 1fr;
   }
+  .timeline-card {
+    min-height: auto;
+  }
   .journey-cta {
-    padding-bottom: 68px;
+    padding: 24px 20px 64px;
+    gap: 16px;
   }
   .journey-cta__cloud {
     height: 40px;

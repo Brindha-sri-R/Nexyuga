@@ -132,6 +132,12 @@
     display: inline-flex;
   }
 
+  .navbar {
+    height: 64px;
+    padding-inline: 16px;
+    border-radius: 28px;
+  }
+
   .navbar__mobile {
     pointer-events: auto;
     display: flex;
@@ -140,9 +146,8 @@
     margin-top: 10px;
     padding: 16px;
     border-radius: 24px;
-    background: rgba(255, 255, 255, 0.96);
+    background: #ffffff;
     box-shadow: var(--shadow-nav);
-    backdrop-filter: blur(16px);
   }
 
   .navbar__mobile-link {
