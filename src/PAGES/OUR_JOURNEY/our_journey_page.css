@@ -309,10 +309,10 @@
 
 .journey-cta__cloud {
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: -1px;
-  transform: translateX(-50%);
-  width: 80%;
+  width: 100%;
   height: 54px;
   display: block;
   pointer-events: none;
@@ -343,7 +343,6 @@
     padding-bottom: 68px;
   }
   .journey-cta__cloud {
-    width: 94%;
     height: 40px;
   }
 }
