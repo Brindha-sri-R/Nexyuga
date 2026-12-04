@@ -195,19 +195,6 @@ export default function EventsPage({ onNavigate }) {
 
       {/* A Step Towards Inclusion / Introduced Vithara */}
       <section className="events-section vithara-section">
-        <svg
-          className="vithara-wave-svg"
-          viewBox="0 0 1080 480"
-          preserveAspectRatio="none"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M-10,296 Q170,256 440,298 T1090,446"
-            stroke="#2E5E3B"
-            strokeWidth="2.8"
-          />
-        </svg>
         <div className="container vithara-section__inner">
           <div className="vithara-grid">
             <div className="vithara-grid__content">
