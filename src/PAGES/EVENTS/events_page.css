@@ -241,7 +241,8 @@
 @media (prefers-reduced-motion: reduce) {
   .sponsors-top-bars__sm,
   .sponsors-top-bars__lg,
-  .sponsors-bottom-star svg {
+  .sponsors-bottom-star svg,
+  .sponsors-card {
     transition: none;
   }
 }
@@ -259,6 +260,14 @@
   align-items: center;
   gap: 32px;
   flex-wrap: wrap;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.45s ease;
+}
+
+.sponsors-wrap:hover .sponsors-card {
+  transform: translateY(-8px) scale(1.012);
+  box-shadow: 0px 10px 24px rgba(21, 64, 33, 0.24),
+    0px 28px 60px -10px #154021;
 }
 
 .sponsors-card__blob {
