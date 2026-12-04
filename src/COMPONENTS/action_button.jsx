@@ -5,6 +5,7 @@ export default function ActionButton({
   variant = 'green',
   href,
   onClick,
+  icon,
 }) {
   const className = `btn-pill btn-pill--${variant}`;
 
@@ -12,10 +13,12 @@ export default function ActionButton({
     <>
       <span>{label}</span>
       <span className="btn-pill__icon" aria-hidden="true">
-        <ArrowUpRightIcon
-          size={14}
-          color={variant === 'green' ? '#2E5E3B' : '#FEFEFE'}
-        />
+        {icon || (
+          <ArrowUpRightIcon
+            size={14}
+            color={variant === 'green' ? '#2E5E3B' : '#FEFEFE'}
+          />
+        )}
       </span>
     </>
   );

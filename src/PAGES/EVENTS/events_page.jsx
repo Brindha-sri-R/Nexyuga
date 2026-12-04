@@ -4,6 +4,7 @@ import {
   BrailleIcon,
   CalendarIcon,
   CompassIcon,
+  HandshakeIcon,
   HeadphonesIcon,
   StarburstDecor,
 } from '../../COMPONENTS/icons';
@@ -161,6 +162,7 @@ export default function EventsPage({ onNavigate }) {
               <ActionButton
                 label="Our Sponsors"
                 variant="white"
+                icon={<HandshakeIcon size={16} color="#FEFEFE" />}
                 onClick={() => onNavigate('our-journey')}
               />
               <div className="sponsors-card__logos">

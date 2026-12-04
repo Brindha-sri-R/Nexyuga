@@ -184,7 +184,40 @@ export function CalendarIcon({ size = 16, color = '#2E5E3B' }) {
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" stroke={color} strokeWidth="1.8" />
       <path d="M8 2.5V6M16 2.5V6M3 9.5H21" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
-      <rect x="7" y="13" width="3" height="3" rx="0.6" fill={color} />
+      <circle cx="8" cy="13.2" r="1.1" fill={color} />
+      <circle cx="12" cy="13.2" r="1.1" fill={color} />
+      <circle cx="16" cy="13.2" r="1.1" fill={color} />
+      <circle cx="8" cy="17" r="1.1" fill={color} />
+      <circle cx="12" cy="17" r="1.1" fill={color} />
+      <circle cx="16" cy="17" r="1.1" fill={color} />
+    </svg>
+  );
+}
+
+export function HandshakeIcon({ size = 16, color = '#FEFEFE' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12.5 6.5L15.2 4.3C16.1 3.6 17.4 3.7 18.2 4.5L20.5 6.8C21.3 7.6 21.3 8.9 20.5 9.7L18 12.2M11.5 6.5L8.8 4.3C7.9 3.6 6.6 3.7 5.8 4.5L3.5 6.8C2.7 7.6 2.7 8.9 3.5 9.7L6 12.2"
+        stroke={color}
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M6.2 12.4L10.8 17C11.5 17.7 12.5 17.7 13.2 17L17.8 12.4"
+        stroke={color}
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.5 10.2L12 12.7L14.5 10.2"
+        stroke={color}
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
