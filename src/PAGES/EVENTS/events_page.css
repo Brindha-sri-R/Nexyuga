@@ -383,11 +383,47 @@
 }
 
 /* Vithara Section */
+.vithara-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.vithara-wave-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 72px;
+  width: 100%;
+  height: 360px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vithara-section__inner {
+  position: relative;
+  z-index: 1;
+}
+
 .vithara-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
   gap: clamp(32px, 5vw, 56px);
+}
+
+.vithara-grid__visual-wrap {
+  position: relative;
+}
+
+.vithara-book {
+  position: absolute;
+  left: -58px;
+  bottom: -22px;
+  width: 138px;
+  height: 120px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
 }
 
 .vithara-grid__content {
@@ -490,27 +526,9 @@
 
 .vithara-features-decor {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
+  align-items: center;
+  justify-content: flex-end;
   flex-shrink: 0;
-}
-
-.vithara-decor-mark {
-  display: block;
-  width: 34px;
-  height: 52px;
-  background: var(--green-primary);
-}
-
-.vithara-decor-mark--top {
-  background: var(--green-dark);
-  border-radius: 4px 4px 28px 4px;
-}
-
-.vithara-decor-mark--bottom {
-  border-radius: 28px 4px 4px 4px;
-  transform: translateX(-12px);
 }
 
 /* Voices of Experience */
@@ -771,6 +789,12 @@
   .voices-grid,
   .impact-cards {
     grid-template-columns: 1fr;
+  }
+  .vithara-book {
+    left: 8px;
+    bottom: -16px;
+    width: 100px;
+    height: 88px;
   }
   .glimpse-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -194,8 +194,21 @@ export default function EventsPage({ onNavigate }) {
       </section>
 
       {/* A Step Towards Inclusion / Introduced Vithara */}
-      <section className="events-section">
-        <div className="container">
+      <section className="events-section vithara-section">
+        <svg
+          className="vithara-wave-svg"
+          viewBox="0 0 1080 340"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M-10,165 C150,115 310,145 480,195 C660,248 840,290 1090,325"
+            stroke="#2E5E3B"
+            strokeWidth="2.6"
+          />
+        </svg>
+        <div className="container vithara-section__inner">
           <div className="vithara-grid">
             <div className="vithara-grid__content">
               <PillBadge label="A Step Towards Inclusion" />
@@ -214,12 +227,45 @@ export default function EventsPage({ onNavigate }) {
               />
             </div>
 
-            <div className="vithara-grid__visual">
-              <SmartImage
-                src={ASSETS.events.vitharaPreview}
-                alt="Vithara accessible learning preview"
-                fallbackLabel="Add /images/vithara-preview.jpg"
-              />
+            <div className="vithara-grid__visual-wrap">
+              <div className="vithara-grid__visual">
+                <SmartImage
+                  src={ASSETS.events.vitharaPreview}
+                  alt="Vithara accessible learning preview"
+                  fallbackLabel="Add /images/vithara-preview.jpg"
+                />
+              </div>
+              <svg
+                className="vithara-book"
+                viewBox="0 0 150 130"
+                fill="none"
+                aria-hidden="true"
+              >
+                <g transform="rotate(-22 75 65)">
+                  <path
+                    d="M14 20 L48 16 L48 106 L14 102 Z"
+                    fill="#D4D4D4"
+                    stroke="#111111"
+                    strokeWidth="2.5"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M48 16 L114 26 L114 114 L48 106 Z"
+                    fill="#E5E5E5"
+                    stroke="#111111"
+                    strokeWidth="2.5"
+                    strokeLinejoin="round"
+                  />
+                  <line
+                    x1="48"
+                    y1="16"
+                    x2="48"
+                    y2="106"
+                    stroke="#9CA3AF"
+                    strokeWidth="2"
+                  />
+                </g>
+              </svg>
             </div>
           </div>
 
@@ -242,8 +288,16 @@ export default function EventsPage({ onNavigate }) {
             </div>
 
             <div className="vithara-features-decor" aria-hidden="true">
-              <span className="vithara-decor-mark vithara-decor-mark--top" />
-              <span className="vithara-decor-mark vithara-decor-mark--bottom" />
+              <svg width="64" height="136" viewBox="0 0 64 136" fill="none">
+                <path
+                  d="M28 4 H58 V36 C58 52 46 62 30 62 V45 C36 45 40 41 40 34 H28 V4 Z"
+                  fill="#164021"
+                />
+                <path
+                  d="M38 132 H8 V100 C8 84 20 74 36 74 V91 C30 91 26 95 26 102 H38 V132 Z"
+                  fill="#2E5E3B"
+                />
+              </svg>
             </div>
           </div>
         </div>
