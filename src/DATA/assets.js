@@ -3,7 +3,7 @@
 
 export const ASSETS = {
   brand: {
-    nexyugaLogo: '/images/nexyuga-logo.png',
+    nexyugaLogo: '/images/nexyuga_logo.png',
     vyugaLogo: '/images/vyuga-logo.png',
     vyugaBadgeMini: '/images/vyuga-badge-mini.png',
     vyugaWatermark: '/images/vyuga-watermark.png',
