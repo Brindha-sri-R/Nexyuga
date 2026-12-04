@@ -1,0 +1,359 @@
+import ActionButton from '../../COMPONENTS/action_button';
+import {
+  BookOpenIcon,
+  BrailleIcon,
+  CompassIcon,
+  HeadphonesIcon,
+} from '../../COMPONENTS/icons';
+import Marquee from '../../COMPONENTS/marquee';
+import PillBadge from '../../COMPONENTS/pill_badge';
+import SmartImage from '../../COMPONENTS/smart_image';
+import { ASSETS } from '../../DATA/assets';
+import {
+  CARNIVAL_GALLERY,
+  GLIMPSE_PHOTOS,
+  IMPACT_PILLARS,
+  SPONSORS,
+  VITHARA_FEATURES,
+  VYUGA_STATS,
+} from '../../DATA/events_data';
+import './events_page.css';
+
+const VITHARA_ICONS = {
+  tactile: BookOpenIcon,
+  braille: BrailleIcon,
+  audio: HeadphonesIcon,
+  independent: CompassIcon,
+};
+
+export default function EventsPage({ onNavigate }) {
+  const heroImages = [...ASSETS.events.heroStrip, ...ASSETS.events.heroStrip];
+
+  return (
+    <div className="reveal">
+      {/* Hero */}
+      <section className="events-hero">
+        <div className="events-hero__bg-strip" aria-hidden="true">
+          <div className="events-hero__bg-track">
+            {heroImages.map((src, idx) => (
+              <div className="events-hero__bg-track-item" key={`${src}-${idx}`}>
+                <SmartImage src={src} alt="" loading="eager" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="events-hero__overlay" aria-hidden="true" />
+
+        <div className="events-hero__content">
+          <div className="events-hero__logo-box">
+            <SmartImage
+              src={ASSETS.brand.vyugaLogo}
+              alt="VYUGA logo"
+              loading="eager"
+              fallbackLabel="Add /images/vyuga-logo.png"
+            />
+          </div>
+          <h1 className="events-hero__title">
+            Where Every Ability
+            <br />
+            Finds Its Stage.
+          </h1>
+          <p className="events-hero__desc">
+            VYUGA gathered people with disabilities, creators, learners and
+            communities to recognise talents, promote inclusive innovation and
+            open doors to opportunities that create lasting impact today.
+          </p>
+          <ActionButton
+            label="Explore the Journey"
+            variant="green"
+            href="#ability-carnival"
+          />
+        </div>
+      </section>
+
+      {/* Marquee */}
+      <Marquee />
+
+      {/* The Ability Carnival */}
+      <section className="events-section" id="ability-carnival">
+        <div className="container">
+          <PillBadge
+            label="The Ability Carnival"
+            icon={
+              <div style={{ width: 68, height: 20, borderRadius: 4, overflow: 'hidden' }}>
+                <SmartImage
+                  src={ASSETS.brand.vyugaBadgeMini}
+                  alt=""
+                  fallbackLabel="VYUGA"
+                />
+              </div>
+            }
+          />
+
+          <div className="section-split">
+            <h2 className="section-split__title">
+              Talent Exists Everywhere.
+              <br />
+              Opportunities Should Too.
+            </h2>
+            <p className="section-split__desc">
+              Vyuga brought people together to celebrate talent, share ideas, and
+              create inclusive opportunities.
+            </p>
+          </div>
+
+          <div className="carnival-gallery">
+            {CARNIVAL_GALLERY.map((item) => (
+              <div className="carnival-gallery__item" key={item.id}>
+                <SmartImage
+                  src={item.src}
+                  alt={item.alt}
+                  fallbackLabel={item.src}
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="stats-bar" aria-label="Vyuga event impact statistics">
+            {VYUGA_STATS.map((stat) => (
+              <div className="stats-bar__item" key={stat.label}>
+                <span className="stats-bar__value">{stat.value}</span>
+                <span className="stats-bar__label">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Sponsors */}
+      <section className="events-section">
+        <div className="container">
+          <div className="sponsors-card">
+            <div className="sponsors-card__blob" aria-hidden="true" />
+            <div className="sponsors-card__lead">
+              <div className="sponsors-card__date">25.06.2026</div>
+              <div className="sponsors-card__heading-row">
+                <span className="sponsors-card__brand">VYUGA</span>
+                <h2 className="sponsors-card__title">Ability Carnival &apos;26</h2>
+              </div>
+              <p className="sponsors-card__sub">
+                We extend our heartfelt gratitude to our sponsors for supporting
+                Vyuga and making this celebration of talent and inclusion
+                possible.
+              </p>
+            </div>
+
+            <div className="sponsors-card__right">
+              <ActionButton
+                label="Our Sponsors"
+                variant="white"
+                onClick={() => onNavigate('our-journey')}
+              />
+              <div className="sponsors-card__logos">
+                {SPONSORS.map((sponsor) => (
+                  <div className="sponsors-card__logo-circle" key={sponsor.id}>
+                    <SmartImage
+                      src={sponsor.src}
+                      alt={sponsor.alt}
+                      fallbackLabel={sponsor.alt}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <img
+              src={ASSETS.shared.cloudWave}
+              alt=""
+              className="sponsors-card__wave"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* A Step Towards Inclusion / Introduced Vithara */}
+      <section className="events-section">
+        <div className="container">
+          <div className="vithara-grid">
+            <div className="vithara-grid__content">
+              <PillBadge label="A Step Towards Inclusion" />
+              <h2 className="vithara-grid__title">
+                A New Chapter in Accessible Education.
+              </h2>
+              <p className="vithara-grid__serif">Introduced Vithara.</p>
+              <p className="vithara-grid__desc">
+                Without accessible learning resources, visually impaired children
+                struggle to learn independently.
+              </p>
+              <ActionButton
+                label="Explore Vithara"
+                variant="green"
+                onClick={() => onNavigate('our-journey')}
+              />
+            </div>
+
+            <div className="vithara-grid__visual">
+              <SmartImage
+                src={ASSETS.events.vitharaPreview}
+                alt="Vithara accessible learning preview"
+                fallbackLabel="Add /images/vithara-preview.jpg"
+              />
+            </div>
+          </div>
+
+          <div className="vithara-features-row">
+            <div className="vithara-features">
+              {VITHARA_FEATURES.map((feat) => {
+                const IconComp = VITHARA_ICONS[feat.id] || BookOpenIcon;
+                return (
+                  <div className="vithara-feature-card" key={feat.id}>
+                    <div className="vithara-feature-card__icon" aria-hidden="true">
+                      <IconComp size={22} color="#2E5E3B" />
+                    </div>
+                    <div>
+                      <h3 className="vithara-feature-card__title">{feat.title}</h3>
+                      <p className="vithara-feature-card__desc">{feat.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="vithara-features-decor" aria-hidden="true">
+              <span className="vithara-decor-mark vithara-decor-mark--top" />
+              <span className="vithara-decor-mark vithara-decor-mark--bottom" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Voices of Experience */}
+      <section className="events-section">
+        <div className="container voices-grid">
+          <div className="voices-grid__content">
+            <PillBadge label="Voices of Experience" />
+            <h2 className="voices-grid__title">
+              Not Just Introduced.
+              <br />
+              Experienced. Explored. Reviewed.
+            </h2>
+            <p className="voices-grid__desc">
+              Vithara reached specially-abled learners, helping Nexyuga shape
+              more inclusive learning through real experiences and feedback.
+            </p>
+
+            <blockquote className="testimonial-card">
+              <span className="testimonial-card__quote-mark" aria-hidden="true">
+                “
+              </span>
+              <div className="testimonial-card__author">
+                <div className="testimonial-card__avatar">
+                  <SmartImage
+                    src={ASSETS.events.testimonialAvatar}
+                    alt="Librarian at Chetna Trust"
+                    fallbackLabel="CT"
+                  />
+                </div>
+                <div>
+                  <div className="testimonial-card__role">Librarian</div>
+                  <div className="testimonial-card__org">Chetna Trust</div>
+                </div>
+              </div>
+              <p className="testimonial-card__quote">
+                “As a librarian, I’m amazed, these tactile books make reading
+                more inclusive and joyful for all learners, it will help our
+                children a lot”
+              </p>
+            </blockquote>
+          </div>
+
+          <div className="voices-grid__visual">
+            <img
+              src={ASSETS.events.voicesCurve}
+              alt=""
+              className="voices-grid__curve-img"
+              aria-hidden="true"
+            />
+            <div className="voices-grid__photo-card">
+              <SmartImage
+                src={ASSETS.events.voicesFeature}
+                alt="Learners exploring Vithara"
+                fallbackLabel="Add /images/voices-feature.jpg"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* A Glimpse of Vyuga */}
+      <section className="events-section">
+        <div className="container">
+          <div className="glimpse-header">
+            <PillBadge label="A Glimpse of Vyuga" />
+          </div>
+
+          <div className="glimpse-bento">
+            {GLIMPSE_PHOTOS.map((photo, idx) => {
+              const spanClass =
+                idx === 0
+                  ? 'glimpse-bento__item--tall'
+                  : idx === 4
+                    ? 'glimpse-bento__item--wide'
+                    : '';
+              return (
+                <div
+                  key={photo.id}
+                  className={`glimpse-bento__item ${spanClass}`}
+                >
+                  <SmartImage
+                    src={photo.src}
+                    alt={photo.alt}
+                    fallbackLabel={photo.src}
+                  />
+                </div>
+              );
+            })}
+
+            <div className="glimpse-bento__watermark" aria-hidden="true">
+              <SmartImage
+                src={ASSETS.brand.vyugaWatermark}
+                alt=""
+                fallbackLabel=""
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The Impact Ahead */}
+      <section className="events-section">
+        <div className="container impact-ahead">
+          <PillBadge label="The Impact Ahead" />
+          <h2 className="impact-ahead__title">
+            The Event Ended.
+            <br />
+            The Purpose Continues.
+          </h2>
+          <p className="impact-ahead__sub">
+            VYUGA went beyond bringing people together—it created lasting
+            opportunities for inclusion, innovation, and recognition of
+            specially-abled individuals.
+          </p>
+
+          <div className="impact-cards">
+            {IMPACT_PILLARS.map((pillar) => (
+              <article className="impact-card" key={pillar.id}>
+                <div className="impact-card__head">
+                  <span aria-hidden="true">✦</span>
+                  <h3>{pillar.title}</h3>
+                </div>
+                <p className="impact-card__desc">{pillar.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

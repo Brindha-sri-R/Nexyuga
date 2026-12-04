@@ -1,0 +1,180 @@
+export function ArrowUpRightIcon({ size = 14, color = 'currentColor' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon({ size = 14, color = 'currentColor' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M6 3.5L10.5 8L6 12.5"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function SparkleBadgeIcon({ size = 16, color = '#111111' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M8 2.1C8.35 2.1 8.67 2.29 8.84 2.6L10.02 4.7C10.35 5.3 9.92 6.03 9.24 6.03H6.76C6.08 6.03 5.65 5.3 5.98 4.7L7.16 2.6C7.33 2.29 7.65 2.1 8 2.1Z"
+        fill={color}
+      />
+      <circle cx="4.6" cy="10.7" r="2.6" fill={color} />
+      <rect x="8.6" y="8.1" width="5.2" height="5.2" rx="1.3" fill={color} />
+    </svg>
+  );
+}
+
+export function MedalIcon({ size = 22 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M7 13L5 21L10 18.5L12 22V14" fill="#D31D1C" />
+      <path d="M17 13L19 21L14 18.5L12 22V14" fill="#B91515" />
+      <circle cx="12" cy="9" r="6.5" fill="#FDEA34" stroke="#E3980D" strokeWidth="1" />
+      <circle cx="12" cy="9" r="4.5" fill="#FDEA34" stroke="#F8B818" strokeWidth="1" />
+    </svg>
+  );
+}
+
+export function HostPinIcon({ size = 12, color = '#2E5E3C' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="8" cy="8" r="6" fill={color} />
+    </svg>
+  );
+}
+
+export function MenuIcon({ size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 7H20M4 12H20M4 17H20"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function CloseIcon({ size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M6 6L18 18M18 6L6 18"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function BookOpenIcon({ size = 24, color = '#2E5E3B' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M2 5.5C2 4.67 2.67 4 3.5 4H9C10.66 4 12 5.34 12 7V19C12 17.9 11.1 17 10 17H3.5C2.67 17 2 16.33 2 15.5V5.5Z"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M22 5.5C22 4.67 21.33 4 20.5 4H15C13.34 4 12 5.34 12 7V19C12 17.9 12.9 17 14 17H20.5C21.33 17 22 16.33 22 15.5V5.5Z"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function BrailleIcon({ size = 24, color = '#2E5E3B' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="6.5" cy="7.5" r="1.4" fill={color} />
+      <circle cx="6.5" cy="12" r="1.4" stroke={color} strokeWidth="1.2" />
+      <circle cx="6.5" cy="16.5" r="1.4" fill={color} />
+      <circle cx="11.5" cy="7.5" r="1.4" stroke={color} strokeWidth="1.2" />
+      <circle cx="11.5" cy="12" r="1.4" fill={color} />
+      <circle cx="11.5" cy="16.5" r="1.4" stroke={color} strokeWidth="1.2" />
+      <circle cx="17" cy="7.5" r="1.4" fill={color} />
+      <circle cx="17" cy="12" r="1.4" fill={color} />
+      <circle cx="17" cy="16.5" r="1.4" stroke={color} strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function HeadphonesIcon({ size = 24, color = '#2E5E3B' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 13V12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12V13"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <rect x="3" y="13" width="4" height="6.5" rx="2" stroke={color} strokeWidth="1.6" />
+      <rect x="17" y="13" width="4" height="6.5" rx="2" stroke={color} strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function CompassIcon({ size = 24, color = '#2E5E3B' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="1.6" />
+      <polygon
+        points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="12" r="1" fill={color} />
+    </svg>
+  );
+}
