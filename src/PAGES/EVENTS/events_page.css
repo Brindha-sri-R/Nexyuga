@@ -98,6 +98,29 @@
   padding-block: clamp(48px, 6vw, 72px);
 }
 
+#ability-carnival {
+  padding-block: clamp(28px, 3.8vh, 44px);
+}
+
+#ability-carnival .section-split {
+  margin-top: 16px;
+}
+
+#ability-carnival .carnival-gallery {
+  margin-top: 22px;
+  gap: 20px;
+}
+
+#ability-carnival .carnival-gallery__item {
+  aspect-ratio: 4 / 3;
+  max-height: clamp(200px, 30vh, 280px);
+}
+
+#ability-carnival .stats-bar {
+  margin-top: 22px;
+  padding: 20px 24px;
+}
+
 .carnival-gallery {
   margin-top: 36px;
   display: grid;
