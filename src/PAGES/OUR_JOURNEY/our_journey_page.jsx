@@ -54,7 +54,12 @@ export default function OurJourneyPage({ onNavigate }) {
 
       {/* Timeline */}
       <section className="timeline-band" id="journey-timeline">
-        <div className="timeline-band__ring" aria-hidden="true" />
+        <img
+          src={ASSETS.journey.heroCurve}
+          alt=""
+          className="timeline-band__curve"
+          aria-hidden="true"
+        />
         <div className="container timeline-band__inner">
           <div className="timeline-grid">
             <div className="timeline-line" aria-hidden="true" />

@@ -79,13 +79,17 @@
   overflow: hidden;
 }
 
-.timeline-band__ring {
+.timeline-band__curve {
   position: absolute;
-  inset: -16px -28px auto;
-  height: 450px;
-  border: 100px solid rgba(0, 15, 4, 0.38);
-  border-radius: 260px;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(90deg) scale(1.75);
+  filter: brightness(0);
+  opacity: 0.36;
   pointer-events: none;
+  z-index: 0;
 }
 
 .timeline-band__inner {
