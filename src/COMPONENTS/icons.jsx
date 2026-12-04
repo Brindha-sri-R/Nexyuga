@@ -238,3 +238,14 @@ export function StarburstDecor({ size = 76, color = '#164021' }) {
     </svg>
   );
 }
+
+export function PeopleGroupIcon({ size = 16, color = '#2F3715' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="9" cy="8" r="3" fill={color} />
+      <path d="M3.5 18.5C3.5 15.5 6 13.5 9 13.5C12 13.5 14.5 15.5 14.5 18.5" fill={color} />
+      <circle cx="16.5" cy="9" r="2.4" fill={color} />
+      <path d="M15 14C17.5 14 20 15.6 20.5 18.5H15.5" fill={color} />
+    </svg>
+  );
+}

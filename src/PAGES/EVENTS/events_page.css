@@ -609,6 +609,25 @@
   padding: 24px;
 }
 
+.voices-star {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.voices-star svg {
+  display: block;
+  animation: slow-spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voices-star svg {
+    animation: none;
+  }
+}
+
 .voices-grid__curve-img {
   position: absolute;
   width: min(115%, 520px);
