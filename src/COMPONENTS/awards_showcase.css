@@ -209,19 +209,36 @@
 
 @media (max-width: 720px) {
   .awards-stage {
-    min-height: 540px;
+    min-height: auto;
+    border-radius: 20px;
+    padding: 20px 14px 24px;
   }
   .awards-stage__stack {
-    min-height: 430px;
+    min-height: 490px;
+    margin-top: 8px;
+  }
+  .award-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .award-card__media {
+    aspect-ratio: 16 / 10;
   }
   .award-card__grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
+  }
+  .award-card__content {
+    gap: 12px;
   }
   .award-card--prev {
-    transform: translateY(-18px) scale(0.94);
+    transform: translateY(-14px) scale(0.94);
   }
   .award-card--next {
-    transform: translateY(18px) scale(0.95);
+    transform: translateY(14px) scale(0.95);
+  }
+  .awards-stage__controls {
+    margin-top: 24px;
+    gap: 12px;
   }
 }
