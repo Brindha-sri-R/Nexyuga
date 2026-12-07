@@ -59,7 +59,8 @@ export default function Navbar({ activePage, onNavigate }) {
       ? 'Partner With Us'
       : 'Join with us';
 
-  const handleSelect = (target) => {
+  const handleSelect = (target, event) => {
+    event?.currentTarget?.blur?.();
     onNavigate(target);
     setMenuOpen(false);
   };
@@ -121,7 +122,7 @@ export default function Navbar({ activePage, onNavigate }) {
                     type="button"
                     className={`navbar__link navbar__link--has-sub ${isActive ? 'navbar__link--active' : ''
                       }`}
-                    onClick={() => handleSelect(item.target)}
+                    onClick={(e) => handleSelect(item.target, e)}
                   >
                     <span>{item.label}</span>
                     <span className="navbar__caret" aria-hidden="true">
@@ -139,7 +140,7 @@ export default function Navbar({ activePage, onNavigate }) {
                           role="menuitem"
                           className={`navbar__dropdown-item ${activePage === sub.id ? 'navbar__dropdown-item--active' : ''
                             }`}
-                          onClick={() => handleSelect(sub.id)}
+                          onClick={(e) => handleSelect(sub.id, e)}
                         >
                           {SubIcon && (
                             <span className="navbar__dropdown-icon" aria-hidden="true">
@@ -217,7 +218,7 @@ export default function Navbar({ activePage, onNavigate }) {
                           type="button"
                           className={`navbar__mobile-sublink ${activePage === sub.id ? 'navbar__mobile-link--active' : ''
                             }`}
-                          onClick={() => handleSelect(sub.id)}
+                          onClick={(e) => handleSelect(sub.id, e)}
                         >
                           {SubIcon && (
                             <SubIcon

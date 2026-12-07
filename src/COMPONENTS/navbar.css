@@ -197,8 +197,7 @@
   transition: transform 0.2s ease;
 }
 
-.navbar__dropdown-wrap:hover .navbar__caret,
-.navbar__dropdown-wrap:focus-within .navbar__caret {
+.navbar__dropdown-wrap:hover .navbar__caret {
   transform: rotate(180deg);
 }
 
@@ -232,8 +231,7 @@
   height: 14px;
 }
 
-.navbar__dropdown-wrap:hover .navbar__dropdown,
-.navbar__dropdown-wrap:focus-within .navbar__dropdown {
+.navbar__dropdown-wrap:hover .navbar__dropdown {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
