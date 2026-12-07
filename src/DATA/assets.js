@@ -61,8 +61,9 @@ export const ASSETS = {
     workplacePhoto: '/images/careers_workplace.jpg',
   },
   products: {
-    vitharaHero: '/images/products_vithara_hero.jpg',
-    vitharaEnv: '/images/products_vithara_env.jpg',
+    vitharaHero: '/images/products_vithara_hero.svg',
+    vitharaBook: '/images/products_vithara_book.svg',
+    vitharaEnv: '/images/products_vithara_env.svg',
   },
   home: {
     heroVisual: '/images/home_hero_visual.png',

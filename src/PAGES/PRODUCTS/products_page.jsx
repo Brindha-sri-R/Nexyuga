@@ -82,11 +82,8 @@ export default function ProductsPage({ onNavigate }) {
                   src={ASSETS.products.vitharaHero}
                   alt="Braille Learning Book and Audio Device"
                   loading="eager"
-                  fallbackLabel="Add /images/products_vithara_hero.jpg"
+                  fallbackLabel="Add /images/products_vithara_hero.svg"
                 />
-                <div className="vithara-hero__media-pill">
-                  Braille Learning Book + Audio Device
-                </div>
               </div>
               <div className="vithara-hero__media-meta">
                 <span>Tactile + Audio Learning</span>
@@ -183,32 +180,37 @@ export default function ProductsPage({ onNavigate }) {
           </div>
 
           <ScrollReveal className="braille-book" variant="scale">
-            <div className="braille-book__pages">
-              <div className="braille-book__left">
+            <SmartImage
+              src={ASSETS.products.vitharaBook}
+              alt="Vithara open Braille learning book"
+              className="braille-book__bg"
+              fallbackLabel="Vithara Book"
+            />
+            <div className="braille-book__overlay">
+              <div className="braille-book__letter-slot" aria-live="polite">
                 <span className="braille-book__letter">
                   {currentLetter.letter}
                 </span>
               </div>
 
-              <div className="braille-book__right">
-                <div
-                  className="braille-cell"
-                  aria-label={`Braille pattern for ${currentLetter.letter}`}
-                >
-                  {BRAILLE_GRID_DOTS.map((dotNum) => (
-                    <span
-                      key={dotNum}
-                      className={`braille-dot ${
-                        currentLetter.dots.includes(dotNum)
-                          ? 'braille-dot--active'
-                          : ''
-                      }`}
-                    />
-                  ))}
-                </div>
-                <div className="braille-audio-pill">
-                  🔊 {currentLetter.label}
-                </div>
+              <div
+                className="braille-cell"
+                aria-label={`Braille pattern for ${currentLetter.letter}`}
+              >
+                {BRAILLE_GRID_DOTS.map((dotNum) => (
+                  <span
+                    key={dotNum}
+                    className={`braille-dot ${
+                      currentLetter.dots.includes(dotNum)
+                        ? 'braille-dot--active'
+                        : ''
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div className="braille-audio-pill" aria-live="polite">
+                🔊 {currentLetter.label}
               </div>
             </div>
           </ScrollReveal>
@@ -232,22 +234,8 @@ export default function ProductsPage({ onNavigate }) {
               <SmartImage
                 src={ASSETS.products.vitharaEnv}
                 alt="Vithara adaptive learning environment"
-                fallbackLabel="Add /images/products_vithara_env.jpg"
+                fallbackLabel="Add /images/products_vithara_env.svg"
               />
-            </div>
-
-            <div className="adaptive-card__panel">
-              <h3 className="adaptive-card__panel-title">
-                {currentSlide.title}
-              </h3>
-              <p className="adaptive-card__panel-desc">{currentSlide.desc}</p>
-              <div>
-                <ActionButton
-                  label="See Product 2"
-                  variant="green"
-                  onClick={() => onNavigate('product-2')}
-                />
-              </div>
             </div>
 
             <div className="adaptive-card__dots">
