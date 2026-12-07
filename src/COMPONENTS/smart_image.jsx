@@ -43,6 +43,7 @@ export default function SmartImage({
       className={className}
       style={style}
       loading={loading}
+      decoding="async"
       onError={() => setFailed(true)}
     />
   );

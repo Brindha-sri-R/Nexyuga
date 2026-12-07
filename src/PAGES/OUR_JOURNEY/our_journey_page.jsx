@@ -1,13 +1,52 @@
+import { useEffect, useRef } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
 import AwardsShowcase from '../../COMPONENTS/awards_showcase';
+import { gsap, prefersReducedMotion } from '../../COMPONENTS/gsap_helpers';
 import Marquee from '../../COMPONENTS/marquee';
 import PillBadge from '../../COMPONENTS/pill_badge';
+import ScrollReveal from '../../COMPONENTS/scroll_reveal';
+import SectionHeader from '../../COMPONENTS/section_header';
 import SmartImage from '../../COMPONENTS/smart_image';
 import { ASSETS } from '../../DATA/assets';
 import { TIMELINE_STEPS } from '../../DATA/journey_data';
 import './our_journey_page.css';
 
 export default function OurJourneyPage({ onNavigate }) {
+  const timelineRef = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !timelineRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.timeline-line', {
+        scaleX: 0,
+        transformOrigin: 'left center',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: timelineRef.current,
+          start: 'top 82%',
+          end: 'center 55%',
+          scrub: 1.4,
+        },
+      });
+
+      gsap.from('.timeline-item', {
+        opacity: 0,
+        y: 26,
+        duration: 1.0,
+        stagger: 0.18,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: timelineRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    }, timelineRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <div className="reveal">
       {/* Hero */}
@@ -24,7 +63,7 @@ export default function OurJourneyPage({ onNavigate }) {
               that encourage independence.
               <br />
               <br />
-              [Our story continues...]
+              Our story continues...
             </p>
             <ActionButton
               label="Explore Our Journey"
@@ -53,7 +92,7 @@ export default function OurJourneyPage({ onNavigate }) {
       </section>
 
       {/* Timeline */}
-      <section className="timeline-band" id="journey-timeline">
+      <section className="timeline-band" id="journey-timeline" ref={timelineRef}>
         <svg
           className="timeline-band__curve"
           viewBox="0 0 1080 357"
@@ -93,25 +132,25 @@ export default function OurJourneyPage({ onNavigate }) {
       {/* Recognised for Our Innovation */}
       <section className="journey-section">
         <div className="container">
-          <PillBadge label="Recognised for Our Innovation" />
-          <div className="section-split">
-            <h2 className="section-split__title">
-              Achievements That Inspire Inclusive Change Everywhere
-            </h2>
-            <p className="section-split__desc">
-              Every milestone celebrates our commitment to inclusive innovation,
-              accessibility, and empowering diverse abilities through technology.
-            </p>
-          </div>
+          <ScrollReveal variant="up">
+            <SectionHeader
+              align="split"
+              eyebrow="Recognised for Our Innovation"
+              title="Achievements That Inspire Inclusive Change Everywhere"
+              description="Every milestone celebrates our commitment to inclusive innovation, accessibility, and empowering diverse abilities through technology."
+            />
+          </ScrollReveal>
 
-          <AwardsShowcase />
+          <ScrollReveal variant="up" delay={100}>
+            <AwardsShowcase />
+          </ScrollReveal>
         </div>
       </section>
 
       {/* Beyond the Recognition */}
       <section className="journey-section">
         <div className="container beyond-grid">
-          <div className="beyond-grid__content">
+          <ScrollReveal className="beyond-grid__content" variant="left">
             <PillBadge label="Beyond the Recognition" />
             <h2 className="beyond-grid__title">
               Creating Impact Beyond Possibilities
@@ -120,15 +159,20 @@ export default function OurJourneyPage({ onNavigate }) {
               Bringing inclusive innovation to life through accessible products,
               meaningful experiences, and community-driven initiatives.
             </p>
-          </div>
-          <div className="beyond-grid__card" aria-label="Community impact visual" />
+          </ScrollReveal>
+          <ScrollReveal
+            className="beyond-grid__card"
+            variant="right"
+            delay={100}
+            aria-label="Community impact visual"
+          />
         </div>
       </section>
 
       {/* The Journey Continues Banner */}
       <section className="journey-cta-wrap">
         <div className="container">
-          <div className="journey-cta">
+          <ScrollReveal className="journey-cta" variant="scale">
             <div className="journey-cta__text">
               <h2 className="journey-cta__title">The Journey Continues...</h2>
               <p className="journey-cta__sub">
@@ -154,7 +198,7 @@ export default function OurJourneyPage({ onNavigate }) {
                 fill="var(--bg-page, #fdfdfd)"
               />
             </svg>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

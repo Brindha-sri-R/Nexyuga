@@ -1,65 +1,410 @@
-.products-section {
-  padding-block: clamp(56px, 8vw, 96px);
+.vithara-hero {
+  padding-top: clamp(112px, 11vw, 148px);
+  padding-bottom: clamp(40px, 5vw, 64px);
 }
 
-.products-header {
+.vithara-hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.vithara-hero__content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
-  max-width: 680px;
-  margin-bottom: 40px;
+  gap: 18px;
 }
 
-.products-header__title {
-  font-size: clamp(30px, 4.2vw, 44px);
+.vithara-hero__title {
+  font-size: clamp(30px, 4vw, 42px);
   font-weight: 500;
-  line-height: 1.28;
+  line-height: 1.25;
   color: var(--text-primary);
 }
 
-.products-header__desc {
-  font-size: 16px;
+.vithara-hero__italic {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--green-primary);
+}
+
+.vithara-hero__desc {
+  max-width: 440px;
+  font-size: 15.5px;
   line-height: 24px;
   color: var(--text-secondary);
 }
 
-.products-grid {
+.vithara-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-outline-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 32px;
+  border: 1px solid var(--green-primary);
+  color: var(--green-primary);
+  font-size: 14px;
+  font-weight: 500;
+  background: #ffffff;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline-pill:hover {
+  background: var(--bg-badge);
+}
+
+.vithara-hero__caption {
+  font-size: 12px;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.vithara-hero__media-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vithara-hero__media {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-soft-green);
+  border: 1px solid var(--card-stroke);
+}
+
+.vithara-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vithara-hero__media-pill {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.vithara-hero__media-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.vithara-pillars {
+  margin-top: 40px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-.product-card {
-  padding: 24px;
-  background: var(--bg-soft-gray);
-  border-radius: 16px;
-  border: 1px solid var(--card-stroke);
+.vithara-pillar {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
 }
 
-.product-card__title {
-  font-size: 18px;
-  font-weight: 600;
+.vithara-pillar__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: var(--bg-badge);
   color: var(--green-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.product-card__desc {
-  font-size: 14px;
+.vithara-pillar__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.vithara-pillar__desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Interactive Braille Book Section */
+.vithara-section {
+  padding-block: clamp(48px, 6vw, 76px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+.vithara-demo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.vithara-demo-head__left {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vithara-demo-head__title {
+  font-size: clamp(24px, 3.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.vithara-demo-head__sub {
+  font-size: 14.5px;
   line-height: 22px;
   color: var(--text-secondary);
 }
 
-@media (max-width: 960px) {
-  .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.vithara-demo-head__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.letter-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-switcher__btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--bg-soft-gray);
+  border: 1px solid var(--card-stroke);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.letter-switcher__btn--active {
+  background: #f5efe0;
+  border-color: #d6c5a3;
+  color: var(--green-primary);
+}
+
+.braille-book {
+  margin-top: 32px;
+  max-width: 780px;
+  margin-inline: auto;
+  background: #331814;
+  border-radius: 20px;
+  padding: 10px 14px 16px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.16);
+}
+
+.braille-book__pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: linear-gradient(90deg, #f5eadb 0%, #eadac5 48%, #d4c0a8 50%, #efe2d0 52%, #f7ede0 100%);
+  border-radius: 12px;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.braille-book__left,
+.braille-book__right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  gap: 18px;
+}
+
+.braille-book__letter {
+  font-size: clamp(96px, 14vw, 150px);
+  font-weight: 700;
+  line-height: 1;
+  color: #e4d5c3;
+  text-shadow: 2px 3px 0 rgba(255, 255, 255, 0.6),
+    -1px -1px 2px rgba(120, 95, 70, 0.18);
+  user-select: none;
+}
+
+.braille-cell {
+  padding: 16px 36px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 16px);
+  gap: 12px 18px;
+}
+
+.braille-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #d8c8b6;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.braille-dot--active {
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(46, 94, 59, 0.35);
+  transform: scale(1.1);
+}
+
+.braille-audio-pill {
+  padding: 12px 24px;
+  background: #111111;
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Adaptive Learning Showcase */
+.adaptive-header {
+  padding: 20px 24px;
+  background: var(--bg-soft-gray);
+  border-left: 5px solid var(--green-primary);
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  margin-bottom: 28px;
+}
+
+.adaptive-header__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--green-primary);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.adaptive-header__title {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.adaptive-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 360px;
+  background: #e5ddd3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: clamp(20px, 4vw, 44px);
+}
+
+.adaptive-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.adaptive-card__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adaptive-card__panel {
+  position: relative;
+  z-index: 2;
+  max-width: 380px;
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adaptive-card__panel-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.adaptive-card__panel-desc {
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.adaptive-card__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.adaptive-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.adaptive-card__dot--active {
+  width: 22px;
+  background: var(--green-primary);
+}
+
+@media (max-width: 900px) {
+  .vithara-hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .vithara-demo-head__right {
+    align-items: flex-start;
   }
 }
 
-@media (max-width: 560px) {
-  .products-grid {
+@media (max-width: 600px) {
+  .vithara-pillars,
+  .braille-book__pages {
     grid-template-columns: 1fr;
+  }
+  .braille-book__pages {
+    min-height: auto;
+  }
+  .adaptive-card {
+    justify-content: center;
+    min-height: 300px;
   }
 }

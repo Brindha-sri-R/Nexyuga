@@ -70,6 +70,8 @@
 /* Purpose Section */
 .careers-section {
   padding-block: clamp(56px, 7vw, 88px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
 }
 
 .purpose-grid {

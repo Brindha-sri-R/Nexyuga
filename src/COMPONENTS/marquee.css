@@ -5,6 +5,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
+  contain: layout paint;
 }
 
 .marquee--white {
@@ -24,6 +25,7 @@
   align-items: center;
   gap: 16px;
   width: max-content;
+  will-change: transform;
   animation: marquee-scroll 32s linear infinite;
 }
 

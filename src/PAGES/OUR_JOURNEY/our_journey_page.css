@@ -1,6 +1,6 @@
 .journey-hero {
   position: relative;
-  padding-block: clamp(40px, 6vw, 76px) clamp(56px, 8vw, 96px);
+  padding-block: clamp(112px, 11vw, 148px) clamp(56px, 8vw, 96px);
   overflow: hidden;
 }
 
@@ -107,6 +107,7 @@
   right: 12.5%;
   height: 2px;
   background: var(--bg-badge);
+  transform-origin: left center;
   z-index: 0;
 }
 
@@ -192,31 +193,8 @@
 /* Section Headers */
 .journey-section {
   padding-block: clamp(56px, 7vw, 88px);
-}
-
-.section-split {
-  margin-top: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px 40px;
-  flex-wrap: wrap;
-}
-
-.section-split__title {
-  max-width: 630px;
-  font-size: clamp(26px, 3.6vw, 38px);
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--text-primary);
-}
-
-.section-split__desc {
-  max-width: 395px;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  color: var(--text-primary);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
 }
 
 /* Beyond Recognition */
@@ -357,10 +335,6 @@
   }
   .journey-section {
     padding-block: 44px;
-  }
-  .section-split {
-    margin-top: 16px;
-    gap: 12px;
   }
   .beyond-grid {
     gap: 24px;

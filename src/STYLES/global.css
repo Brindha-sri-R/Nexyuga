@@ -7,7 +7,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -38,11 +38,58 @@ button {
   cursor: pointer;
 }
 
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--lg {
+  padding-block: var(--section-space-lg);
+}
+
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--container-pad);
+}
+
+.section-split {
+  margin-top: var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6) var(--space-10);
+  flex-wrap: wrap;
+}
+
+.section-split__title {
+  max-width: 630px;
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.section-split__desc {
+  max-width: 395px;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: 24px;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 767px) {
+  .section-split {
+    margin-top: var(--space-4);
+    gap: var(--space-3);
+  }
+}
+
+.surface-card {
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
 @media (max-width: 767px) {
@@ -107,6 +154,21 @@ button {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
 }
 
+.btn-pill--soft {
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-neutral);
+  color: var(--color-brand-primary);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: 24px;
+}
+
+.btn-pill--soft:hover {
+  background: var(--color-surface-primary);
+  box-shadow: var(--shadow-badge);
+}
+
 .btn-pill__icon {
   width: 32px;
   height: 32px;
@@ -154,5 +216,55 @@ button {
   }
   .reveal {
     animation: none;
+  }
+  .scroll-reveal,
+  .scroll-reveal--pending,
+  .scroll-reveal--visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* IntersectionObserver Scroll Reveal (progressive: visible unless pending) */
+.scroll-reveal {
+  transition:
+    opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal--pending {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.scroll-reveal--pending.scroll-reveal--up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.scroll-reveal--pending.scroll-reveal--left {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.scroll-reveal--pending.scroll-reveal--right {
+  transform: translate3d(28px, 0, 0);
+}
+
+.scroll-reveal--pending.scroll-reveal--scale {
+  transform: scale(0.96);
+}
+
+.scroll-reveal--visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 767px) {
+  .scroll-reveal--pending.scroll-reveal--up {
+    transform: translate3d(0, 18px, 0);
+  }
+  .scroll-reveal--pending.scroll-reveal--left,
+  .scroll-reveal--pending.scroll-reveal--right {
+    transform: translate3d(0, 18px, 0);
   }
 }

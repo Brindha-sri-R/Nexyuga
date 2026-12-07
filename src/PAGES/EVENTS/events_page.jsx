@@ -1,4 +1,10 @@
+import { useEffect, useRef } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
+import {
+  animateStatCounters,
+  gsap,
+  prefersReducedMotion,
+} from '../../COMPONENTS/gsap_helpers';
 import {
   BookOpenIcon,
   BrailleIcon,
@@ -15,6 +21,8 @@ import {
 } from '../../COMPONENTS/icons';
 import Marquee from '../../COMPONENTS/marquee';
 import PillBadge from '../../COMPONENTS/pill_badge';
+import ScrollReveal from '../../COMPONENTS/scroll_reveal';
+import SectionHeader from '../../COMPONENTS/section_header';
 import SmartImage from '../../COMPONENTS/smart_image';
 import { ASSETS } from '../../DATA/assets';
 import {
@@ -42,6 +50,15 @@ const IMPACT_ICONS = {
 
 export default function EventsPage({ onNavigate }) {
   const heroImages = [...ASSETS.events.heroStrip, ...ASSETS.events.heroStrip];
+  const statsRef = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !statsRef.current) return undefined;
+    const ctx = gsap.context(() => {
+      animateStatCounters(statsRef.current, '.stats-bar__value');
+    }, statsRef);
+    return () => ctx.revert();
+  }, []);
 
   return (
     <div className="reveal">
@@ -91,44 +108,52 @@ export default function EventsPage({ onNavigate }) {
       {/* The Ability Carnival */}
       <section className="events-section" id="ability-carnival">
         <div className="container">
-          <PillBadge
-            label="The Ability Carnival"
-            icon={
-              <div style={{ width: 68, height: 20, borderRadius: 4, overflow: 'hidden' }}>
-                <SmartImage
-                  src={ASSETS.brand.vyugaBadgeMini}
-                  alt=""
-                  fallbackLabel="VYUGA"
-                />
-              </div>
-            }
-          />
-
-          <div className="section-split">
-            <h2 className="section-split__title">
-              Talent Exists Everywhere.
-              <br />
-              Opportunities Should Too.
-            </h2>
-            <p className="section-split__desc">
-              Vyuga brought people together to celebrate talent, share ideas, and
-              create inclusive opportunities.
-            </p>
-          </div>
+          <ScrollReveal variant="up">
+            <SectionHeader
+              align="split"
+              eyebrow="The Ability Carnival"
+              eyebrowIcon={
+                <div style={{ width: 68, height: 20, borderRadius: 4, overflow: 'hidden' }}>
+                  <SmartImage
+                    src={ASSETS.brand.vyugaBadgeMini}
+                    alt=""
+                    fallbackLabel="VYUGA"
+                  />
+                </div>
+              }
+              title={
+                <>
+                  Talent Exists Everywhere.
+                  <br />
+                  Opportunities Should Too.
+                </>
+              }
+              description="Vyuga brought people together to celebrate talent, share ideas, and create inclusive opportunities."
+            />
+          </ScrollReveal>
 
           <div className="carnival-gallery">
-            {CARNIVAL_GALLERY.map((item) => (
-              <div className="carnival-gallery__item" key={item.id}>
+            {CARNIVAL_GALLERY.map((item, idx) => (
+              <ScrollReveal
+                className="carnival-gallery__item"
+                key={item.id}
+                variant="up"
+                delay={idx * 90}
+              >
                 <SmartImage
                   src={item.src}
                   alt={item.alt}
                   fallbackLabel={item.src}
                 />
-              </div>
+              </ScrollReveal>
             ))}
           </div>
 
-          <div className="stats-bar" aria-label="Vyuga event impact statistics">
+          <div
+            className="stats-bar"
+            ref={statsRef}
+            aria-label="Vyuga event impact statistics"
+          >
             {VYUGA_STATS.map((stat) => (
               <div className="stats-bar__item" key={stat.label}>
                 <span className="stats-bar__value">{stat.value}</span>
@@ -208,7 +233,7 @@ export default function EventsPage({ onNavigate }) {
       <section className="events-section vithara-section">
         <div className="container vithara-section__inner">
           <div className="vithara-grid">
-            <div className="vithara-grid__content">
+            <ScrollReveal className="vithara-grid__content" variant="left">
               <PillBadge label="A Step Towards Inclusion" />
               <h2 className="vithara-grid__title">
                 A New Chapter in Accessible Education.
@@ -223,15 +248,15 @@ export default function EventsPage({ onNavigate }) {
                 variant="green"
                 onClick={() => onNavigate('our-journey')}
               />
-            </div>
+            </ScrollReveal>
 
-            <div className="vithara-grid__visual">
+            <ScrollReveal className="vithara-grid__visual" variant="right" delay={100}>
               <SmartImage
                 src={ASSETS.events.vitharaPreview}
                 alt="Vithara accessible learning preview"
                 fallbackLabel="Add /images/vithara-preview.jpg"
               />
-            </div>
+            </ScrollReveal>
           </div>
 
           <div className="vithara-features-row">
@@ -345,16 +370,18 @@ export default function EventsPage({ onNavigate }) {
           <div className="glimpse-bento">
             <div className="glimpse-col">
               {[0, 1, 2].map((i) => (
-                <div
+                <ScrollReveal
                   key={GLIMPSE_PHOTOS[i].id}
                   className={`glimpse-bento__item glimpse-left-${i + 1}`}
+                  variant="up"
+                  delay={i * 75}
                 >
                   <SmartImage
                     src={GLIMPSE_PHOTOS[i].src}
                     alt={GLIMPSE_PHOTOS[i].alt}
                     fallbackLabel={GLIMPSE_PHOTOS[i].src}
                   />
-                </div>
+                </ScrollReveal>
               ))}
             </div>
 
@@ -392,16 +419,18 @@ export default function EventsPage({ onNavigate }) {
 
             <div className="glimpse-col">
               {[6, 7, 8].map((i) => (
-                <div
+                <ScrollReveal
                   key={GLIMPSE_PHOTOS[i].id}
                   className={`glimpse-bento__item glimpse-right-${i - 5}`}
+                  variant="up"
+                  delay={(i - 6) * 75}
                 >
                   <SmartImage
                     src={GLIMPSE_PHOTOS[i].src}
                     alt={GLIMPSE_PHOTOS[i].alt}
                     fallbackLabel={GLIMPSE_PHOTOS[i].src}
                   />
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>

@@ -6,33 +6,37 @@ export default function ActionButton({
   href,
   onClick,
   icon,
+  showIcon = variant !== 'soft',
+  className = '',
 }) {
-  const className = `btn-pill btn-pill--${variant}`;
+  const classes = `btn-pill btn-pill--${variant} ${className}`.trim();
 
   const content = (
     <>
       <span>{label}</span>
-      <span className="btn-pill__icon" aria-hidden="true">
-        {icon || (
-          <ArrowUpRightIcon
-            size={14}
-            color={variant === 'green' ? '#2E5E3B' : '#FEFEFE'}
-          />
-        )}
-      </span>
+      {showIcon && (
+        <span className="btn-pill__icon" aria-hidden="true">
+          {icon || (
+            <ArrowUpRightIcon
+              size={14}
+              color={variant === 'green' ? 'var(--color-brand-primary)' : 'var(--color-surface-offwhite)'}
+            />
+          )}
+        </span>
+      )}
     </>
   );
 
   if (href) {
     return (
-      <a href={href} className={className} onClick={onClick}>
+      <a href={href} className={classes} onClick={onClick}>
         {content}
       </a>
     );
   }
 
   return (
-    <button type="button" className={className} onClick={onClick}>
+    <button type="button" className={classes} onClick={onClick}>
       {content}
     </button>
   );

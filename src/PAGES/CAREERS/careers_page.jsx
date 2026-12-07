@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
 import Marquee from '../../COMPONENTS/marquee';
+import ScrollReveal from '../../COMPONENTS/scroll_reveal';
 import SmartImage from '../../COMPONENTS/smart_image';
 import { ASSETS } from '../../DATA/assets';
 import { CAREERS_DEPARTMENTS } from '../../DATA/careers_data';
@@ -64,7 +65,7 @@ export default function CareersPage() {
       {/* More Than a Workplace */}
       <section className="careers-section">
         <div className="container purpose-grid">
-          <div className="purpose-grid__content">
+          <ScrollReveal className="purpose-grid__content" variant="left">
             <h2 className="purpose-grid__title">
               More Than a Workplace.
               <br />A Purpose.
@@ -73,22 +74,22 @@ export default function CareersPage() {
               Every contribution matters. At NexYuga, your skills and ideas help
               create a world where everyone gets an equal opportunity to grow.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="purpose-grid__media">
+          <ScrollReveal className="purpose-grid__media" variant="right" delay={100}>
             <SmartImage
               src={ASSETS.careers.workplacePhoto}
               alt="Team collaborating at Nexyuga"
               fallbackLabel="Add /images/careers-workplace.jpg"
             />
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* Find Your Place at Nexyuga */}
       <section className="careers-section" id="open-positions">
         <div className="container">
-          <div className="positions-header">
+          <ScrollReveal className="positions-header" variant="up">
             <h2 className="positions-header__title">
               Find Your Place at Nexyuga.
             </h2>
@@ -96,7 +97,7 @@ export default function CareersPage() {
               Discover opportunities to contribute your talents and grow with
               our mission.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="positions-controls">
             <input
@@ -168,7 +169,7 @@ export default function CareersPage() {
 
       {/* Contact / Career Interest Form */}
       <section className="careers-section">
-        <div className="container careers-contact-grid">
+        <ScrollReveal className="container careers-contact-grid" variant="up">
           <div className="careers-contact__visuals" aria-hidden="true">
             <div className="careers-contact__dark-card careers-contact__dark-card--tall" />
             <div className="careers-contact__dark-card" />
@@ -248,7 +249,7 @@ export default function CareersPage() {
               </p>
             )}
           </form>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

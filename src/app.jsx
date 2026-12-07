@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import Footer from './COMPONENTS/footer';
 import Navbar from './COMPONENTS/navbar';
+import PageLoader from './COMPONENTS/page_loader';
 import CareersPage from './PAGES/CAREERS/careers_page';
 import EventsPage from './PAGES/EVENTS/events_page';
 import HomePage from './PAGES/HOME/home_page';
 import OurJourneyPage from './PAGES/OUR_JOURNEY/our_journey_page';
+import ProductTwoPage from './PAGES/PRODUCTS/product_two_page';
 import ProductsPage from './PAGES/PRODUCTS/products_page';
 
 const VALID_PAGES = new Set([
   'home',
   'our-journey',
   'products',
+  'product-2',
   'events',
   'careers',
 ]);
@@ -22,18 +25,28 @@ function getPageFromHash() {
 
 export default function App() {
   const [activePage, setActivePage] = useState(getPageFromHash);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const onHashChange = () => setActivePage(getPageFromHash());
+    const initialTimer = window.setTimeout(() => {
+      setIsLoading(false);
+    }, 750);
+    const onHashChange = () => {
+      setActivePage(getPageFromHash());
+    };
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.removeEventListener('hashchange', onHashChange);
+    };
   }, []);
 
   const handleNavigate = (page) => {
     const target = VALID_PAGES.has(page) ? page : 'our-journey';
+    if (target === activePage) return;
     window.location.hash = target;
     setActivePage(target);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   };
 
   const renderPage = () => {
@@ -42,6 +55,8 @@ export default function App() {
         return <HomePage onNavigate={handleNavigate} />;
       case 'products':
         return <ProductsPage onNavigate={handleNavigate} />;
+      case 'product-2':
+        return <ProductTwoPage onNavigate={handleNavigate} />;
       case 'events':
         return <EventsPage onNavigate={handleNavigate} />;
       case 'careers':
@@ -53,6 +68,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <PageLoader visible={isLoading} />
       <Navbar activePage={activePage} onNavigate={handleNavigate} />
       <main>{renderPage()}</main>
       <Footer />
