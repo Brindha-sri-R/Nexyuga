@@ -205,45 +205,128 @@ export default function HomePage({ onNavigate }) {
       {/* 3. About Nexyuga Innovations */}
       <section className="section home-about-section">
         <div className="container home-about">
-          <ScrollReveal className="home-about__content" variant="up">
+          <ScrollReveal className="home-about__header" variant="up">
             <PillBadge
-              label="About Nexyuga Innovations"
+              label="About Us"
               icon={<LightningBadgeIcon />}
             />
-            <p className="home-about__text">
-              Nexyuga Innovations is driven by a simple belief: everyone deserves
-              equal opportunities to learn, grow, and live independently. We
-              create inclusive products and accessible technologies that address
-              real-world challenges faced by specially-abled individuals, turning
-              everyday barriers into meaningful possibilities through innovation.
-            </p>
+            <h2 className="home-about__title">
+              Empowering Inclusive Futures
+              <br />
+              with Accessible Innovation
+            </h2>
           </ScrollReveal>
 
-          <div className="home-about__mosaic">
-            <ScrollReveal className="home-about__col home-about__col--side" delay={0}>
-              <SmartImage
-                src={ASSETS.home.aboutCards[0]}
-                alt="Accessible learning workshop"
-                fallbackLabel="About Photo 1"
-                className="home-about__img"
-              />
+          <div className="home-about__grid">
+            <ScrollReveal className="home-about__visuals" variant="left">
+              <div className="home-about__top-photo-wrap">
+                <div className="home-about__photo home-about__photo--top">
+                  <SmartImage
+                    src={ASSETS.home.aboutCards[0]}
+                    alt="Accessible learning workshop"
+                    fallbackLabel="About Photo 1"
+                    className="home-about__img"
+                  />
+                </div>
+                <div className="home-about__seal" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" className="home-about__seal-svg">
+                    <defs>
+                      <path
+                        id="homeAboutSealPath"
+                        d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                      />
+                    </defs>
+                    <circle cx="50" cy="50" r="46" fill="#173a25" />
+                    <circle cx="50" cy="50" r="20" fill="#a3e635" />
+                    <path
+                      d="M44 50h12m-4-4 4 4-4 4"
+                      stroke="#173a25"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                    <text fill="#ffffff" fontSize="8.2" fontWeight="700" letterSpacing="1.6">
+                      <textPath href="#homeAboutSealPath" startOffset="0%">
+                        NEXYUGA • INCLUSION •
+                      </textPath>
+                    </text>
+                  </svg>
+                </div>
+              </div>
+
+              <div className="home-about__photo home-about__photo--bottom">
+                <SmartImage
+                  src={ASSETS.home.aboutCards[1]}
+                  alt="Inclusive innovation showcase"
+                  fallbackLabel="About Photo 2"
+                  className="home-about__img"
+                />
+              </div>
             </ScrollReveal>
-            <ScrollReveal className="home-about__col home-about__col--tall" delay={100}>
-              <SmartImage
-                src={ASSETS.home.aboutCards[1]}
-                alt="Inclusive innovation showcase"
-                fallbackLabel="About Photo 2"
-                className="home-about__img"
-              />
+
+            <ScrollReveal className="home-about__content" variant="right">
+              <p className="home-about__text">
+                Nexyuga Innovations is driven by a clear mission and vision:
+                everyone deserves equal opportunities to learn, grow, and live
+                independently. We create inclusive products and accessible
+                technologies that address real-world challenges faced by
+                specially-abled individuals, turning everyday barriers into
+                meaningful possibilities through innovation.
+              </p>
+
+              <div className="home-about__bars">
+                {[
+                  { label: 'Our Mission — Inclusive Technology', pct: 95 },
+                  { label: 'Our Vision — Barrier-Free Learning', pct: 90 },
+                  { label: 'Our Approach — Accessible Innovation', pct: 92 },
+                ].map((item) => (
+                  <div key={item.label} className="home-about__bar-item">
+                    <div className="home-about__bar-head">
+                      <span className="home-about__bar-label">{item.label}</span>
+                      <span className="home-about__bar-pct">{item.pct}%</span>
+                    </div>
+                    <div className="home-about__bar-track">
+                      <div
+                        className="home-about__bar-fill"
+                        style={{ width: `${item.pct}%` }}
+                      >
+                        <span className="home-about__bar-thumb" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="home-about__cta"
+                onClick={() => navigate('/about')}
+              >
+                About Us <span aria-hidden="true">→</span>
+              </button>
             </ScrollReveal>
-            <ScrollReveal className="home-about__col home-about__col--side" delay={200}>
-              <SmartImage
-                src={ASSETS.home.aboutCards[2]}
-                alt="Student using assistive technology"
-                fallbackLabel="About Photo 3"
-                className="home-about__img"
-              />
-            </ScrollReveal>
+          </div>
+
+          <div className="home-about__stats-row">
+            {[
+              { value: '100+', label: 'Inclusive Workshops' },
+              { value: '1000+', label: 'Learners Empowered' },
+              { value: '15+', label: 'Partner Institutions' },
+              { value: '100%', label: 'Accessibility Focus' },
+            ].map((stat, idx) => (
+              <div key={stat.label} className="home-about__stat">
+                {idx > 0 && (
+                  <span className="home-about__stat-divider" aria-hidden="true">
+                    <span className="home-about__stat-dot" />
+                  </span>
+                )}
+                <div className="home-about__stat-body">
+                  <span className="home-about__stat-val">{stat.value}</span>
+                  <span className="home-about__stat-lbl">{stat.label}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
