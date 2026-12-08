@@ -140,11 +140,11 @@ export default function OurJourneyPage({ onNavigate }) {
               description="Every milestone celebrates our commitment to inclusive innovation, accessibility, and empowering diverse abilities through technology."
             />
           </ScrollReveal>
-
-          <ScrollReveal variant="up" delay={100}>
-            <AwardsShowcase />
-          </ScrollReveal>
         </div>
+
+        <ScrollReveal variant="up" delay={100}>
+          <AwardsShowcase />
+        </ScrollReveal>
       </section>
 
       {/* Beyond the Recognition */}

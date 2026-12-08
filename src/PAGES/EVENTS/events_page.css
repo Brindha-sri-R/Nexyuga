@@ -33,9 +33,11 @@
 }
 
 .events-hero__bg-track-item img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 @keyframes hero-pan {
@@ -109,7 +111,7 @@
 }
 
 .carnival-gallery__item {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 304 / 301;
   background: var(--bg-soft-gray);
   border-radius: 16px;
   overflow: hidden;
@@ -117,9 +119,11 @@
 }
 
 .carnival-gallery__item img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.35s ease;
 }
 
@@ -374,19 +378,44 @@
   overflow: hidden;
 }
 
+.vithara-section__curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 135px;
+  width: 100%;
+  height: 360px;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .vithara-section__inner {
   position: relative;
   z-index: 1;
 }
 
 .vithara-grid {
+  position: relative;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
   gap: clamp(32px, 5vw, 56px);
 }
 
+.vithara-grid__book {
+  position: absolute;
+  left: 48%;
+  bottom: -24px;
+  transform: translateX(-50%);
+  width: 148px;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+}
+
 .vithara-grid__content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -419,20 +448,18 @@
 
 .vithara-grid__visual {
   position: relative;
+  z-index: 2;
   width: 100%;
-  aspect-ratio: 472 / 330;
+  aspect-ratio: 491 / 346;
   border-radius: 20px;
-  background: var(--green-primary);
-  border: 14px solid #ffffff;
-  box-shadow: 0 12px 0 -4px #326740, 0 22px 0 -8px #438956,
-    0 32px 0 -12px #54ab6b, 0 42px 0 -16px #98cda6;
   overflow: hidden;
 }
 
 .vithara-grid__visual img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .vithara-features-row {
@@ -621,7 +648,7 @@
   position: relative;
   z-index: 1;
   width: min(100%, 340px);
-  aspect-ratio: 364 / 445;
+  aspect-ratio: 402 / 476;
   background: var(--green-primary);
   border-radius: 16px;
   border: 8px solid #fffff8;
@@ -631,9 +658,11 @@
 }
 
 .voices-grid__photo-card img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 /* A Glimpse of Vyuga Bento Grid */
@@ -705,9 +734,11 @@
 }
 
 .glimpse-bento__item img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.35s ease;
 }
 
@@ -785,6 +816,11 @@
   font-weight: 500;
 }
 
+.impact-card__head h3 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
 .impact-card__desc {
   color: var(--text-secondary);
   font-size: 14px;
@@ -792,6 +828,10 @@
 }
 
 @media (max-width: 960px) {
+  .vithara-section__curve,
+  .vithara-grid__book {
+    display: none;
+  }
   .carnival-gallery,
   .stats-bar,
   .vithara-features {

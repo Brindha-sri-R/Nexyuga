@@ -5,9 +5,9 @@ export const ASSETS = {
   brand: {
     nexyugaLogo: '/images/shared_nexyuga_logo.png',
     nexyugaMark: '/images/shared_nexyuga_mark.png',
-    vyugaLogo: '/images/events_vyuga_logo.png',
-    vyugaBadgeMini: '/images/events_vyuga_badge_mini.png',
-    vyugaWatermark: '/images/events_vyuga_watermark.png',
+    vyugaLogo: '/images/events_vyuga_logo.svg',
+    vyugaBadgeMini: '/images/events_vyuga_logo.svg',
+    vyugaWatermark: '/images/events_vyuga_logo.svg',
   },
   shared: {
     cloudWave: '/images/shared_cloud.svg',
@@ -15,6 +15,7 @@ export const ASSETS = {
   journey: {
     heroStory: '/images/our_journey_dharun_duplicate.svg',
     heroCurve: '/images/our_journey_curve.svg',
+    pathBg: '/images/our_journey_path.jpg',
     awardIitMadras: '/images/our_journey_award_iit_madras.jpg',
     awardSocialImpact: '/images/our_journey_award_social_impact.jpg',
     awardBestStartup: '/images/our_journey_award_best_startup.jpg',
@@ -31,9 +32,9 @@ export const ASSETS = {
       '/images/events_hero_4.jpg',
     ],
     carnivalGallery: [
-      '/images/events_carnival_1.jpg',
-      '/images/events_carnival_2.jpg',
-      '/images/events_carnival_3.jpg',
+      '/images/events_carnival_1.svg',
+      '/images/events_carnival_2.svg',
+      '/images/events_carnival_3.svg',
     ],
     sponsors: [
       '/images/events_sponsor_1.png',
@@ -41,8 +42,9 @@ export const ASSETS = {
       '/images/events_sponsor_3.png',
       '/images/events_sponsor_4.png',
     ],
-    vitharaPreview: '/images/events_vithara_preview.jpg',
-    voicesFeature: '/images/events_voices_feature.jpg',
+    vitharaPreview: '/images/events_vithara_preview.svg',
+    vitharaBookDecor: '/images/events_book.svg',
+    voicesFeature: '/images/events_voice_image.svg',
     voicesCurve: '/images/events_design.svg',
     testimonialAvatar: '/images/events_testimonial_librarian.jpg',
     glimpse: [
@@ -66,7 +68,8 @@ export const ASSETS = {
     vitharaEnv: '/images/products_vithara_env.svg',
   },
   home: {
-    heroVisual: '/images/home_hero_visual.png',
+    heroVisual: '/images/home_hero_character.svg',
+    moments: '/images/home_moments.svg',
     aboutCards: [
       '/images/home_about_1.jpg',
       '/images/home_about_2.jpg',

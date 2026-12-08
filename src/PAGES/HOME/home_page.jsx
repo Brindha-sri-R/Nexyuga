@@ -19,14 +19,26 @@ const IMPACT_STATS = [
   { value: '100%', label: 'INCLUSIVITY' },
 ];
 
-const VISION_POINTS = [
+const MISSION_VISION_PILLARS = [
   {
-    id: 'needs',
-    text: "It's about understanding people's needs, rethinking everyday challenges, and turning ideas into solutions that make a meaningful difference.",
+    eyebrow: 'OUR MISSION',
+    title: 'Better Opportunities Begin With Better Solutions',
+    desc: 'Developing accessible, affordable products through human-centred design to promote everyday independence.',
   },
   {
-    id: 'solutions',
-    text: "From Vithara's tactile and audio-supported learning experiences to Knotnex's community platform, we aim to create practical solutions that open up more possibilities.",
+    eyebrow: 'OUR APPROACH',
+    title: 'Rethinking Everyday Challenges',
+    desc: 'Understanding real needs and turning inclusive ideas into practical assistive technologies.',
+  },
+  {
+    eyebrow: 'OUR VISION',
+    title: 'Building Products for a More Inclusive World',
+    desc: 'A future where accessibility is part of everyday life and everyone learns and grows without limits.',
+  },
+  {
+    eyebrow: 'OUR SOLUTIONS',
+    title: 'Vithara & Knotnex Ecosystem',
+    desc: 'From tactile-audio learning resources to community connections that open up new possibilities.',
   },
 ];
 
@@ -51,23 +63,15 @@ const WHAT_WE_DO_SLIDES = [
   },
 ];
 
-function VisionIcon({ type }) {
-  if (type === 'needs') {
-    return (
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path
-          d="M8 2.2C5.7 2.2 3.8 4.1 3.8 6.4C3.8 7.9 4.6 9.2 5.7 9.9V11.3C5.7 11.7 6 12 6.4 12H9.6C10 12 10.3 11.7 10.3 11.3V9.9C11.4 9.2 12.2 7.9 12.2 6.4C12.2 4.1 10.3 2.2 8 2.2Z"
-          stroke="#111111"
-          strokeWidth="2.1"
-        />
-        <path d="M6.5 13.8H9.5" stroke="#111111" strokeWidth="2.1" strokeLinecap="round" />
-      </svg>
-    );
-  }
+function StarburstBadge({ size = 18 }) {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="2.2" y="2.8" width="11.6" height="8.4" rx="1.6" stroke="#111111" strokeWidth="2.1" />
-      <path d="M5.5 13.6H10.5M8 11.2V13.6" stroke="#111111" strokeWidth="2.1" strokeLinecap="round" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 2V22M3.34 7L20.66 17M20.66 7L3.34 17"
+        stroke="#7ED957"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -258,54 +262,142 @@ export default function HomePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 5. Our Mission */}
-      <section className="home-mission">
-        <ScrollReveal className="container home-mission__inner" variant="up">
-          <PillBadge label="Our mission" icon={<LightningBadgeIcon rotated />} />
-          <h2 className="home-mission__title">
-            Better Opportunities Begin with Better Solutions
-          </h2>
-          <p className="home-mission__desc">
-            Our mission is to develop accessible, affordable, and meaningful
-            products that address everyday challenges faced by specially-abled
-            individuals. Through human-centred design and innovative technology,
-            we strive to promote independence, improve accessibility, and create
-            equal opportunities for everyone.
-          </p>
-        </ScrollReveal>
-      </section>
-
-      {/* 6. Our Vision */}
-      <section className="section">
-        <div className="container home-vision">
-          <ScrollReveal className="home-vision__header" variant="up">
-            <PillBadge label="Our vision" icon={<LightningBadgeIcon rotated />} />
-            <h2 className="home-vision__title">
-              Building Products for a More Inclusive World
-            </h2>
-            <p className="home-vision__desc">
-              We envision a future where accessibility is a part of everyday life,
-              and every individual has the freedom to learn, explore, and grow
-              without limitations. Through continuous innovation, we aspire to
-              build a more inclusive society where technology creates opportunities
-              and empowers every ability.
+      {/* 5. Unified Our Mission & Vision */}
+      <section className="home-mv">
+        <div className="container home-mv__inner">
+          <ScrollReveal className="home-mv__head" variant="up">
+            <p className="home-mv__eyebrow">
+              Empowering every ability{' '}
+              <span className="home-mv__underline">with purpose</span> and innovation.
             </p>
+            <h2 className="home-mv__title">Our Mission &amp; Vision</h2>
           </ScrollReveal>
 
-          <div className="home-vision__points">
-            {VISION_POINTS.map((point, idx) => (
-              <ScrollReveal
-                key={point.id}
-                className="home-vision__point"
-                variant="left"
-                delay={idx * 120}
+          <ScrollReveal className="home-mv__stage" variant="scale" delay={80}>
+            {/* Sweeping Lime Ribbon with Curved Text */}
+            <svg
+              className="home-mv__ribbon"
+              viewBox="0 0 1000 220"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <path
+                  id="mvRibbonCurve"
+                  d="M40,178 C210,205 375,165 505,108 C635,52 795,28 960,68"
+                />
+              </defs>
+              <path
+                d="M40,178 C210,205 375,165 505,108 C635,52 795,28 960,68"
+                stroke="#9FE870"
+                strokeWidth="38"
+                strokeLinecap="butt"
+              />
+              <text className="home-mv__ribbon-text" dy="6">
+                <textPath href="#mvRibbonCurve" startOffset="4%">
+                  Let&apos;s Make Change Together. &nbsp;•&nbsp; Inclusive Innovation For Every Ability. &nbsp;•&nbsp; Let&apos;s Make Change Together.
+                </textPath>
+              </text>
+            </svg>
+
+            {/* Top-left floating pill */}
+            <div className="home-mv__pill">
+              <span className="home-mv__pill-icon" aria-hidden="true">
+                <StarburstBadge size={18} />
+              </span>
+              <span className="home-mv__pill-text">
+                Equal opportunities to learn, grow, and live independently.
+              </span>
+            </div>
+
+            {/* Mint Quote Mark */}
+            <span className="home-mv__quote" aria-hidden="true">
+              “
+            </span>
+
+            {/* Center 6-Arm Starburst Photo Mask */}
+            <div className="home-mv__starburst">
+              <svg
+                viewBox="0 0 280 280"
+                className="home-mv__starburst-svg"
+                role="img"
+                aria-label="Inclusive education at Nexyuga"
               >
-                <span className="home-vision__icon" aria-hidden="true">
-                  <VisionIcon type={point.id} />
-                </span>
-                <p className="home-vision__point-text">{point.text}</p>
+                <defs>
+                  <clipPath id="mvStarburstClip">
+                    <rect x="108" y="8" width="64" height="264" rx="6" />
+                    <rect
+                      x="108"
+                      y="8"
+                      width="64"
+                      height="264"
+                      rx="6"
+                      transform="rotate(60 140 140)"
+                    />
+                    <rect
+                      x="108"
+                      y="8"
+                      width="64"
+                      height="264"
+                      rx="6"
+                      transform="rotate(120 140 140)"
+                    />
+                  </clipPath>
+                </defs>
+                <rect
+                  width="280"
+                  height="280"
+                  fill="#173826"
+                  clipPath="url(#mvStarburstClip)"
+                />
+                <image
+                  href={ASSETS.journey.heroStory}
+                  x="0"
+                  y="0"
+                  width="280"
+                  height="280"
+                  preserveAspectRatio="xMidYMid slice"
+                  clipPath="url(#mvStarburstClip)"
+                />
+              </svg>
+            </div>
+
+            {/* Right Floating White Vision Card */}
+            <div className="home-mv__note">
+              <span className="home-mv__note-icon" aria-hidden="true">
+                <StarburstBadge size={24} />
+              </span>
+              <p className="home-mv__note-text">
+                We envision an inclusive society where accessible technology
+                empowers every ability without limitations.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          {/* 4-Column Horizontal Timeline */}
+          <div className="home-mv__timeline">
+            <div className="home-mv__timeline-line" aria-hidden="true" />
+            {MISSION_VISION_PILLARS.map((item, idx) => (
+              <ScrollReveal
+                key={item.eyebrow}
+                className="home-mv__pillar"
+                variant="up"
+                delay={idx * 90}
+              >
+                <span className="home-mv__pillar-eyebrow">{item.eyebrow}</span>
+                <span className="home-mv__pillar-dot" aria-hidden="true" />
+                <h3 className="home-mv__pillar-title">{item.title}</h3>
+                <p className="home-mv__pillar-desc">{item.desc}</p>
               </ScrollReveal>
             ))}
+          </div>
+
+          <div className="home-mv__cta-wrap">
+            <ActionButton
+              label="Join the Mission, Partner With Us"
+              variant="white"
+              onClick={() => onNavigate('careers')}
+            />
           </div>
         </div>
       </section>
@@ -409,82 +501,14 @@ export default function HomePage({ onNavigate }) {
             </p>
           </ScrollReveal>
 
-          <div className="home-action-grid">
-            {/* Row 1 */}
-            <ScrollReveal className="home-action-card" delay={0}>
-              <SmartImage
-                src={ASSETS.home.actionGallery[0]}
-                alt="Journey highlight 1"
-                fallbackLabel="Moment 1"
-                className="home-action-card__img"
-              />
-              <div className="home-action-card__fade" aria-hidden="true" />
-            </ScrollReveal>
-
-            <ScrollReveal className="home-action-card" delay={80}>
-              <SmartImage
-                src={ASSETS.home.actionGallery[1]}
-                alt="Journey video highlight 1"
-                fallbackLabel="Moment 2 (Video)"
-                className="home-action-card__img"
-              />
-              <div className="home-action-card__fade" aria-hidden="true" />
-              <PlayBadge />
-            </ScrollReveal>
-
-            <ScrollReveal className="home-action-card" delay={160}>
-              <SmartImage
-                src={ASSETS.home.actionGallery[2]}
-                alt="Journey highlight 3"
-                fallbackLabel="Moment 3"
-                className="home-action-card__img"
-              />
-              <div className="home-action-card__fade" aria-hidden="true" />
-            </ScrollReveal>
-
-            {/* Row 2 */}
-            <ScrollReveal className="home-action-card" delay={0}>
-              <SmartImage
-                src={ASSETS.home.actionGallery[3]}
-                alt="Journey video highlight 2"
-                fallbackLabel="Moment 4 (Video)"
-                className="home-action-card__img"
-              />
-              <div className="home-action-card__fade" aria-hidden="true" />
-              <PlayBadge />
-            </ScrollReveal>
-
-            <ScrollReveal className="home-action-stack" delay={80}>
-              <div className="home-action-card home-action-card--half">
-                <SmartImage
-                  src={ASSETS.home.actionGallery[4]}
-                  alt="Journey highlight 5"
-                  fallbackLabel="Moment 5"
-                  className="home-action-card__img"
-                />
-                <div className="home-action-card__fade" aria-hidden="true" />
-              </div>
-              <div className="home-action-card home-action-card--half">
-                <SmartImage
-                  src={ASSETS.home.actionGallery[5]}
-                  alt="Journey highlight 6"
-                  fallbackLabel="Moment 6"
-                  className="home-action-card__img"
-                />
-                <div className="home-action-card__fade" aria-hidden="true" />
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal className="home-action-card" delay={160}>
-              <SmartImage
-                src={ASSETS.home.actionGallery[6]}
-                alt="Journey highlight 7"
-                fallbackLabel="Moment 7"
-                className="home-action-card__img"
-              />
-              <div className="home-action-card__fade" aria-hidden="true" />
-            </ScrollReveal>
-          </div>
+          <ScrollReveal className="home-action-moments" variant="scale">
+            <SmartImage
+              src={ASSETS.home.moments}
+              alt="Our Journey in Action moments"
+              fallbackLabel="Our Journey in Action"
+              className="home-action-moments__img"
+            />
+          </ScrollReveal>
         </div>
       </section>
     </div>

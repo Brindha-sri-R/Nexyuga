@@ -99,9 +99,8 @@
 .home-hero__img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
+  object-fit: contain;
+  object-position: bottom center;
 }
 
 /* 3. About Nexyuga Innovations */
@@ -157,6 +156,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 /* 4. Impact Stats Strip */
@@ -568,13 +568,17 @@
   color: #292524;
 }
 
-.home-action-grid {
-  max-width: 960px;
+.home-action-moments {
+  max-width: 951px;
+  width: 100%;
   margin-inline: auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 28px;
+}
+
+.home-action-moments__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
 }
 
 .home-action-card {

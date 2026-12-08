@@ -1,7 +1,8 @@
 import gsap from 'gsap';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
 export function prefersReducedMotion() {
   return (
@@ -72,4 +73,4 @@ export function animateStatCounters(triggerEl, selector) {
   return () => cleanups.forEach((fn) => fn());
 }
 
-export { gsap, ScrollTrigger };
+export { gsap, MotionPathPlugin, ScrollTrigger };

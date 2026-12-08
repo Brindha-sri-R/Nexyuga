@@ -231,6 +231,21 @@ export default function EventsPage({ onNavigate }) {
 
       {/* A Step Towards Inclusion / Introduced Vithara */}
       <section className="events-section vithara-section">
+        <svg
+          className="vithara-section__curve"
+          viewBox="0 0 1440 360"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M-20,165 C140,120 380,145 640,205 C920,270 1160,340 1460,315"
+            stroke="#164021"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        </svg>
+
         <div className="container vithara-section__inner">
           <div className="vithara-grid">
             <ScrollReveal className="vithara-grid__content" variant="left">
@@ -257,6 +272,13 @@ export default function EventsPage({ onNavigate }) {
                 fallbackLabel="Add /images/vithara-preview.jpg"
               />
             </ScrollReveal>
+
+            <img
+              src={ASSETS.events.vitharaBookDecor}
+              alt=""
+              className="vithara-grid__book"
+              aria-hidden="true"
+            />
           </div>
 
           <div className="vithara-features-row">
