@@ -12,18 +12,19 @@
 
 .events-hero__bg-strip {
   position: absolute;
-  inset: auto 0 0 0;
-  height: 70%;
+  inset: 0;
+  height: 100%;
   display: flex;
-  opacity: 0.9;
+  opacity: 0.95;
   pointer-events: none;
 }
 
 .events-hero__bg-track {
   display: flex;
+  height: 100%;
   width: max-content;
   will-change: transform;
-  animation: hero-pan 45s linear infinite;
+  animation: hero-pan 40s linear infinite;
 }
 
 .events-hero__bg-track-item {
@@ -53,7 +54,7 @@
 .events-hero__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .events-hero__content {
@@ -341,6 +342,12 @@
   justify-content: center;
 }
 
+.sponsors-card__logos-img {
+  width: min(100%, 308px);
+  height: auto;
+  display: block;
+}
+
 .sponsors-card__logo-circle {
   width: 78px;
   height: 78px;
@@ -386,9 +393,11 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 135px;
+  top: 235px;
   width: 100%;
-  height: 360px;
+  height: auto;
+  max-height: 240px;
+  object-fit: fill;
   pointer-events: none;
   z-index: 0;
 }
@@ -408,8 +417,8 @@
 
 .vithara-grid__book {
   position: absolute;
-  left: 48%;
-  bottom: -24px;
+  left: 49%;
+  bottom: -16px;
   transform: translateX(-50%);
   width: 148px;
   height: auto;

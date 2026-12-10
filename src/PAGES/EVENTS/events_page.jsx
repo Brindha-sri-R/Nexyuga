@@ -29,7 +29,6 @@ import {
   CARNIVAL_GALLERY,
   GLIMPSE_PHOTOS,
   IMPACT_PILLARS,
-  SPONSORS,
   VITHARA_FEATURES,
   VYUGA_STATS,
 } from '../../DATA/events_data';
@@ -202,15 +201,12 @@ export default function EventsPage({ onNavigate }) {
                 onClick={() => onNavigate('our-journey')}
               />
               <div className="sponsors-card__logos">
-                {SPONSORS.map((sponsor) => (
-                  <div className="sponsors-card__logo-circle" key={sponsor.id}>
-                    <SmartImage
-                      src={sponsor.src}
-                      alt={sponsor.alt}
-                      fallbackLabel={sponsor.alt}
-                    />
-                  </div>
-                ))}
+                <SmartImage
+                  src={ASSETS.events.sponsorGroup}
+                  alt="Vyuga Ability Carnival Sponsors"
+                  className="sponsors-card__logos-img"
+                  fallbackLabel="Add /images/events_sponsor.svg"
+                />
               </div>
             </div>
 
@@ -231,20 +227,12 @@ export default function EventsPage({ onNavigate }) {
 
       {/* A Step Towards Inclusion / Introduced Vithara */}
       <section className="events-section vithara-section">
-        <svg
+        <img
+          src={ASSETS.events.vitharaCurve}
+          alt=""
           className="vithara-section__curve"
-          viewBox="0 0 1440 360"
-          preserveAspectRatio="none"
-          fill="none"
           aria-hidden="true"
-        >
-          <path
-            d="M-20,165 C140,120 380,145 640,205 C920,270 1160,340 1460,315"
-            stroke="#164021"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
+        />
 
         <div className="container vithara-section__inner">
           <div className="vithara-grid">

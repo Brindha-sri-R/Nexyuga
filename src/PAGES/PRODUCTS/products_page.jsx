@@ -20,18 +20,31 @@ const BRAILLE_LETTERS = [
 
 const ENV_SLIDES = [
   {
+    id: 'tactile',
     title: 'Intuitive Tactile Navigation',
     desc: 'Dedicated physical buttons and raised tactile cues allow learners to navigate lessons independently.',
   },
   {
-    title: 'Audio-First Guidance',
-    desc: 'Synchronized voice prompts reinforce every Braille dot and word at the learner’s own pace.',
+    id: 'multi-subject',
+    title: 'Multi-Subject Learning',
+    desc: 'Book-based audio modules support.',
   },
   {
+    id: 'self-paced',
     title: 'Self-Paced Exploration',
     desc: 'Designed for classrooms, libraries, and home learning environments alike.',
   },
 ];
+
+function renderEnvSlideIcon(id) {
+  if (id === 'multi-subject') {
+    return <BookOpenIcon size={46} color="#7B6A5B" />;
+  }
+  if (id === 'self-paced') {
+    return <HeadphonesIcon size={46} color="#7B6A5B" />;
+  }
+  return <CompassIcon size={46} color="#7B6A5B" />;
+}
 
 // Standard 6-dot Braille grid order: left column (1,2,3), right column (4,5,6)
 const BRAILLE_GRID_DOTS = [1, 4, 2, 5, 3, 6];
@@ -236,6 +249,40 @@ export default function ProductsPage({ onNavigate }) {
                 alt="Vithara adaptive learning environment"
                 fallbackLabel="Add /images/products_vithara_env.svg"
               />
+            </div>
+
+            <div className="adaptive-card__stage" aria-live="polite">
+              <div className="adaptive-card__slide adaptive-card__slide--ghost" aria-hidden="true">
+                <div className="adaptive-card__icon-box">
+                  {renderEnvSlideIcon(
+                    ENV_SLIDES[(slideIdx - 1 + ENV_SLIDES.length) % ENV_SLIDES.length].id
+                  )}
+                </div>
+                <div className="adaptive-card__slide-text">
+                  <h3>{ENV_SLIDES[(slideIdx - 1 + ENV_SLIDES.length) % ENV_SLIDES.length].title}</h3>
+                  <p>{ENV_SLIDES[(slideIdx - 1 + ENV_SLIDES.length) % ENV_SLIDES.length].desc}</p>
+                </div>
+              </div>
+
+              <div className="adaptive-card__slide adaptive-card__slide--active">
+                <div className="adaptive-card__icon-box">
+                  {renderEnvSlideIcon(currentSlide.id)}
+                </div>
+                <div className="adaptive-card__slide-text">
+                  <h3>{currentSlide.title}</h3>
+                  <p>{currentSlide.desc}</p>
+                </div>
+              </div>
+
+              <div className="adaptive-card__slide adaptive-card__slide--ghost" aria-hidden="true">
+                <div className="adaptive-card__icon-box">
+                  {renderEnvSlideIcon(ENV_SLIDES[(slideIdx + 1) % ENV_SLIDES.length].id)}
+                </div>
+                <div className="adaptive-card__slide-text">
+                  <h3>{ENV_SLIDES[(slideIdx + 1) % ENV_SLIDES.length].title}</h3>
+                  <p>{ENV_SLIDES[(slideIdx + 1) % ENV_SLIDES.length].desc}</p>
+                </div>
+              </div>
             </div>
 
             <div className="adaptive-card__dots">

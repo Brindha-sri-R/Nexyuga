@@ -146,7 +146,7 @@ export default function HomePage({ onNavigate }) {
       }
 
       if (statsRef.current) {
-        animateStatCounters(statsRef.current, '.home-stats__value');
+        animateStatCounters(statsRef.current, '.home-about__stat-val');
       }
     }, pageRef);
 
@@ -308,12 +308,12 @@ export default function HomePage({ onNavigate }) {
             </ScrollReveal>
           </div>
 
-          <div className="home-about__stats-row">
+          <div className="home-about__stats-row" ref={statsRef}>
             {[
-              { value: '100+', label: 'Inclusive Workshops' },
-              { value: '1000+', label: 'Learners Empowered' },
-              { value: '15+', label: 'Partner Institutions' },
-              { value: '100%', label: 'Accessibility Focus' },
+              { value: '1.39Cr+', label: 'Persons with Disabilities (PWD)' },
+              { value: '21.5 L+', label: 'Special Needs Students' },
+              { value: '100%', label: 'Inclusivity' },
+              { value: '15+', label: 'Partnership' },
             ].map((stat, idx) => (
               <div key={stat.label} className="home-about__stat">
                 {idx > 0 && (
@@ -325,20 +325,6 @@ export default function HomePage({ onNavigate }) {
                   <span className="home-about__stat-val">{stat.value}</span>
                   <span className="home-about__stat-lbl">{stat.label}</span>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Impact Stats Strip */}
-      <section className="home-stats-wrap">
-        <div className="container">
-          <div className="home-stats" ref={statsRef}>
-            {IMPACT_STATS.map((stat) => (
-              <div key={stat.label} className="home-stats__item">
-                <span className="home-stats__value">{stat.value}</span>
-                <span className="home-stats__label">{stat.label}</span>
               </div>
             ))}
           </div>
