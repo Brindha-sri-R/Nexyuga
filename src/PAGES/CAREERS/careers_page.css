@@ -1,6 +1,6 @@
 .careers-hero {
   position: relative;
-  min-height: 680px;
+  min-height: 100svh;
   background: var(--green-primary);
   color: #ffffff;
   overflow: hidden;
@@ -8,7 +8,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding-top: clamp(72px, 10vw, 112px);
+  padding-top: clamp(88px, 8vw, 108px);
   padding-bottom: 84px;
 }
 
@@ -368,7 +368,7 @@
 @media (max-width: 600px) {
   .careers-hero {
     min-height: 520px;
-    padding-top: 64px;
+    padding-top: 96px;
     padding-bottom: 84px;
   }
   .positions-search,

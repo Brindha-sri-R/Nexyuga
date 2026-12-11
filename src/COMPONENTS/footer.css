@@ -6,6 +6,21 @@
   border-top: 1px solid rgba(1, 151, 178, 0.14);
 }
 
+@media (min-width: 1024px) {
+  .footer {
+    zoom: 1.1111;
+    min-height: 90svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .footer__inner {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+
 .footer__inner {
   display: flex;
   flex-direction: column;

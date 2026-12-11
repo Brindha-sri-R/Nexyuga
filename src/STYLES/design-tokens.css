@@ -90,11 +90,11 @@
   --space-18: 72px;
   --space-24: 96px;
 
-  --container-max: 1400px;
-  --container-narrow: 960px;
-  --container-pad: 56px;
-  --section-space: 56px;
-  --section-space-lg: 96px;
+  --container-max: 1260px;
+  --container-narrow: 880px;
+  --container-pad: 48px;
+  --section-space: 48px;
+  --section-space-lg: 80px;
 
   /* -------------------------------------------------------------------------
    * 7. Border Radii

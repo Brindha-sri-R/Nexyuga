@@ -61,8 +61,9 @@ export default function EventsPage({ onNavigate }) {
 
   return (
     <div className="reveal">
-      {/* Hero */}
-      <section className="events-hero">
+      {/* Slide 1: Hero + Marquee */}
+      <div className="events-slide events-slide--hero">
+        <section className="events-hero">
         <div className="events-hero__bg-strip" aria-hidden="true">
           <div className="events-hero__bg-track">
             {heroImages.map((src, idx) => (
@@ -101,11 +102,13 @@ export default function EventsPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* Marquee */}
-      <Marquee />
+        {/* Marquee */}
+        <Marquee />
+      </div>
 
-      {/* The Ability Carnival */}
-      <section className="events-section" id="ability-carnival">
+      {/* Slide 2: The Ability Carnival + Sponsors */}
+      <div className="events-slide events-slide--carnival" id="ability-carnival">
+        <section className="events-section">
         <div className="container">
           <ScrollReveal variant="up">
             <SectionHeader
@@ -164,7 +167,7 @@ export default function EventsPage({ onNavigate }) {
       </section>
 
       {/* Our Sponsors */}
-      <section className="events-section">
+      <section className="events-section events-section--sponsors">
         <div className="container sponsors-wrap">
           <div className="sponsors-top-bars" aria-hidden="true">
             <span className="sponsors-top-bars__sm" />
@@ -225,8 +228,10 @@ export default function EventsPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* A Step Towards Inclusion / Introduced Vithara */}
-      <section className="events-section vithara-section">
+      </div>
+
+      {/* Slide 3: A Step Towards Inclusion / Introduced Vithara */}
+      <section className="events-section vithara-section events-slide events-slide--vithara">
         <img
           src={ASSETS.events.vitharaCurve}
           alt=""
@@ -304,7 +309,7 @@ export default function EventsPage({ onNavigate }) {
       </section>
 
       {/* Voices of Experience */}
-      <section className="events-section">
+      <section className="events-section events-slide events-slide--voices">
         <div className="container voices-grid">
           <div className="voices-grid__content">
             <PillBadge
@@ -368,7 +373,7 @@ export default function EventsPage({ onNavigate }) {
       </section>
 
       {/* A Glimpse of Vyuga */}
-      <section className="events-section">
+      <section className="events-section events-slide events-slide--glimpse">
         <div className="container">
           <div className="glimpse-header">
             <PillBadge
@@ -448,7 +453,7 @@ export default function EventsPage({ onNavigate }) {
       </section>
 
       {/* The Impact Ahead */}
-      <section className="events-section">
+      <section className="events-section events-slide events-slide--impact">
         <div className="container impact-ahead">
           <PillBadge
             label="The Impact Ahead"
