@@ -1,9 +1,29 @@
 import { ASSETS } from './assets';
 
+const CARNIVAL_DETAILS = [
+  {
+    title: 'Inclusive Innovation Fest',
+    description:
+      'A pan-India collegiate challenge empowering students to build creative, tech-driven solutions to real-world accessibility needs.',
+  },
+  {
+    title: 'Talent Utsav',
+    description:
+      'A vibrant stage showcasing specially-abled artists, performers, and creators, celebrating their unique abilities and creative skills.',
+  },
+  {
+    title: 'Short Film Contest',
+    description:
+      'A nationwide contest for filmmakers and storytellers, using visual stories to spark empathy and inclusivity across all age groups.',
+  },
+];
+
 export const CARNIVAL_GALLERY = ASSETS.events.carnivalGallery.map((src, idx) => ({
   id: `carnival-${idx + 1}`,
   src,
-  alt: `Vyuga Ability Carnival moment ${idx + 1}`,
+  alt: CARNIVAL_DETAILS[idx]?.title || `Vyuga Ability Carnival moment ${idx + 1}`,
+  title: CARNIVAL_DETAILS[idx]?.title || '',
+  description: CARNIVAL_DETAILS[idx]?.description || '',
 }));
 
 export const VYUGA_STATS = [

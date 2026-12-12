@@ -146,6 +146,10 @@ export default function EventsPage({ onNavigate }) {
                   alt={item.alt}
                   fallbackLabel={item.src}
                 />
+                <div className="carnival-gallery__overlay">
+                  <h3 className="carnival-gallery__title">{item.title}</h3>
+                  <p className="carnival-gallery__desc">{item.description}</p>
+                </div>
               </ScrollReveal>
             ))}
           </div>

@@ -1,25 +1,25 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion } from './gsap_helpers';
 import SmartImage from './smart_image';
 import { ASSETS } from '../DATA/assets';
 import { AWARDS } from '../DATA/journey_data';
 import './awards_showcase.css';
 
-// Camera keyframes along the winding road stones in exact AWARDS sequence
+// Measured camera stops & card positions along all 8 winding road stones (top -> bottom)
 const ROAD_STOPS = [
-  { scale: 1.32, xPercent: -2, yPercent: 5, side: 'right', top: '42%', left: '53%' },
-  { scale: 1.38, xPercent: 4, yPercent: 3, side: 'left', top: '38%', left: '16%' },
-  { scale: 1.40, xPercent: -4, yPercent: 0, side: 'right', top: '44%', left: '52%' },
-  { scale: 1.36, xPercent: 4, yPercent: -2, side: 'left', top: '46%', left: '17%' },
-  { scale: 1.38, xPercent: -3, yPercent: -4, side: 'right', top: '47%', left: '52%' },
-  { scale: 1.34, xPercent: 3, yPercent: -5, side: 'left', top: '48%', left: '18%' },
-  { scale: 1.28, xPercent: -2, yPercent: -4, side: 'right', top: '46%', left: '50%' },
+  { scale: 1.34, xPercent: 0, yPercent: 7, side: 'right', top: '40%', left: '50%' },
+  { scale: 1.40, xPercent: 4, yPercent: 4, side: 'left', top: '38%', left: '12%' },
+  { scale: 1.42, xPercent: -4, yPercent: 2, side: 'right', top: '42%', left: '50%' },
+  { scale: 1.38, xPercent: 4, yPercent: 0, side: 'left', top: '44%', left: '13%' },
+  { scale: 1.40, xPercent: -3, yPercent: -2, side: 'right', top: '45%', left: '50%' },
+  { scale: 1.36, xPercent: 3, yPercent: -4, side: 'left', top: '46%', left: '14%' },
+  { scale: 1.32, xPercent: -2, yPercent: -6, side: 'right', top: '44%', left: '48%' },
+  { scale: 1.26, xPercent: 2, yPercent: -8, side: 'left', top: '46%', left: '16%' },
 ];
 
 export default function AwardsShowcase() {
   const stageRef = useRef(null);
   const cameraRef = useRef(null);
-  const [activeIdx, setActiveIdx] = useState(-1);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -27,65 +27,109 @@ export default function AwardsShowcase() {
     if (!stage || !camera) return undefined;
 
     if (prefersReducedMotion()) {
-      setActiveIdx(0);
+      gsap.set('.award-popup--step', { opacity: 0 });
+      gsap.set('.award-popup--step:first-child', { opacity: 1 });
       return undefined;
     }
 
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 901px)', () => {
+      const cards = gsap.utils.toArray('.award-popup--step', stage);
+
       gsap.set(camera, { scale: 1, xPercent: 0, yPercent: 0 });
+      gsap.set(cards, { opacity: 0, scale: 0.92, y: 16 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: stage,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.9,
-          onUpdate: (self) => {
-            const p = self.progress;
-            if (p < 0.1 || p > 0.9) {
-              setActiveIdx((prev) => (prev === -1 ? prev : -1));
-              return;
-            }
-            const normalized = (p - 0.1) / 0.8;
-            const next = Math.min(
-              AWARDS.length - 1,
-              Math.floor(normalized * AWARDS.length)
-            );
-            setActiveIdx((prev) => (prev === next ? prev : next));
-          },
+          scrub: 1.0,
         },
       });
 
-      // Intro hold at scale 1 showing the complete hill & road
+      // 1. Initial stable hold on complete hill & winding road (no card visible)
       tl.to(camera, {
         scale: 1,
         xPercent: 0,
         yPercent: 0,
-        duration: 0.8,
+        duration: 0.9,
         ease: 'none',
       });
 
-      // Smooth pan & zoom through each stepping stone
-      ROAD_STOPS.forEach((stop) => {
-        tl.to(camera, {
-          scale: stop.scale,
-          xPercent: stop.xPercent,
-          yPercent: stop.yPercent,
-          duration: 1,
-          ease: 'power1.inOut',
-        });
+      // 2. Sequential stone-by-stone camera pan/zoom + overlapping card crossfades
+      ROAD_STOPS.forEach((stop, idx) => {
+        const card = cards[idx];
+        const prevCard = idx > 0 ? cards[idx - 1] : null;
+
+        if (prevCard) {
+          tl.to(
+            prevCard,
+            {
+              opacity: 0,
+              scale: 0.94,
+              y: 10,
+              duration: 0.35,
+              ease: 'power2.in',
+            },
+            '>-0.1'
+          );
+        }
+
+        tl.to(
+          camera,
+          {
+            scale: stop.scale,
+            xPercent: stop.xPercent,
+            yPercent: stop.yPercent,
+            duration: 0.85,
+            ease: 'power1.inOut',
+          },
+          prevCard ? '<0.1' : '>'
+        );
+
+        if (card) {
+          tl.to(
+            card,
+            {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              duration: 0.45,
+              ease: 'power2.out',
+            },
+            '<0.35'
+          );
+        }
+
+        // Brief hold on active milestone
+        tl.to(camera, { duration: 0.55 });
       });
 
-      // Smooth zoom-out back to complete hill & road
-      tl.to(camera, {
-        scale: 1,
-        xPercent: 0,
-        yPercent: 0,
-        duration: 0.8,
-        ease: 'power1.out',
-      });
+      // 3. Fade out final card & smooth zoom-out back to complete hill & road
+      const lastCard = cards[cards.length - 1];
+      if (lastCard) {
+        tl.to(lastCard, {
+          opacity: 0,
+          scale: 0.94,
+          y: 10,
+          duration: 0.35,
+          ease: 'power2.in',
+        });
+      }
+
+      tl.to(
+        camera,
+        {
+          scale: 1,
+          xPercent: 0,
+          yPercent: 0,
+          duration: 0.9,
+          ease: 'power1.out',
+        },
+        '<0.1'
+      );
     });
 
     mm.add('(max-width: 900px)', () => {
@@ -106,9 +150,6 @@ export default function AwardsShowcase() {
     return () => mm.revert();
   }, []);
 
-  const activeAward = activeIdx >= 0 ? AWARDS[activeIdx] : null;
-  const activeStop = activeIdx >= 0 ? ROAD_STOPS[activeIdx] : null;
-
   return (
     <div className="journey-path-stage" ref={stageRef}>
       <div className="journey-road__viewport">
@@ -121,57 +162,60 @@ export default function AwardsShowcase() {
           />
         </div>
 
-        {/* Desktop sharp award popup overlay */}
+        {/* Desktop sharp award cards synchronized with master timeline */}
         <div className="journey-road__overlay" aria-live="polite">
-          {activeAward && activeStop && (
-            <article
-              key={activeAward.id}
-              className={`award-popup award-popup--${activeStop.side}`}
-              style={{ top: activeStop.top, left: activeStop.left }}
-            >
-              <div className="award-popup__card">
-                <div className="award-popup__body">
-                  <div className="award-popup__logo-box">
-                    <SmartImage
-                      src={activeAward.image}
-                      alt={activeAward.imageAlt}
-                      fallbackLabel={activeAward.title}
-                      className="award-popup__logo"
-                    />
-                  </div>
-
-                  <div className="award-popup__info">
-                    <div className="award-popup__title-row">
-                      <span className="award-popup__medal" aria-hidden="true">
-                        🏅
-                      </span>
-                      <h3 className="award-popup__title">{activeAward.title}</h3>
+          {AWARDS.map((award, idx) => {
+            const stop = ROAD_STOPS[idx] || ROAD_STOPS[0];
+            return (
+              <article
+                key={award.id}
+                className={`award-popup award-popup--step award-popup--${stop.side}`}
+                style={{ top: stop.top, left: stop.left }}
+              >
+                <div className="award-popup__card">
+                  <div className="award-popup__body">
+                    <div className="award-popup__logo-box">
+                      <SmartImage
+                        src={award.image}
+                        alt={award.imageAlt}
+                        fallbackLabel={award.title}
+                        className="award-popup__logo"
+                      />
                     </div>
-                    <div className="award-popup__hosts">
-                      {activeAward.hosts.map((host) => (
-                        <span className="award-popup__host" key={host}>
-                          {host}
+
+                    <div className="award-popup__info">
+                      <div className="award-popup__title-row">
+                        <span className="award-popup__medal" aria-hidden="true">
+                          🏅
                         </span>
-                      ))}
+                        <h3 className="award-popup__title">{award.title}</h3>
+                      </div>
+                      <div className="award-popup__hosts">
+                        {award.hosts.map((host) => (
+                          <span className="award-popup__host" key={host}>
+                            {host}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <svg
-                  className="award-popup__wave"
-                  viewBox="0 0 360 18"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M0,18 L0,8 Q15,0 30,8 T60,8 T90,8 T120,8 T150,8 T180,8 T210,8 T240,8 T270,8 T300,8 T330,8 T360,8 L360,18 Z"
-                    fill="#ffffff"
-                  />
-                </svg>
-              </div>
-              <span className="award-popup__pointer" aria-hidden="true" />
-            </article>
-          )}
+                  <svg
+                    className="award-popup__wave"
+                    viewBox="0 0 360 18"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M0,18 L0,8 Q15,0 30,8 T60,8 T90,8 T120,8 T150,8 T180,8 T210,8 T240,8 T270,8 T300,8 T330,8 T360,8 L360,18 Z"
+                      fill="#ffffff"
+                    />
+                  </svg>
+                </div>
+                <span className="award-popup__pointer" aria-hidden="true" />
+              </article>
+            );
+          })}
         </div>
       </div>
 

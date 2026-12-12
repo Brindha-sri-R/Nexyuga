@@ -150,11 +150,51 @@
 }
 
 .carnival-gallery__item {
+  position: relative;
   aspect-ratio: 304 / 301;
   background: var(--bg-soft-gray);
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--card-stroke);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.carnival-gallery__item:hover {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+}
+
+.carnival-gallery__overlay {
+  position: absolute;
+  inset: 0;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.56);
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.carnival-gallery__item:hover .carnival-gallery__overlay,
+.carnival-gallery__item:focus-within .carnival-gallery__overlay {
+  opacity: 1;
+}
+
+.carnival-gallery__title {
+  margin: 0;
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.carnival-gallery__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .carnival-gallery__item img {
@@ -685,7 +725,7 @@
 
 .voices-grid__curve-img {
   position: absolute;
-  width: min(115%, 520px);
+  width: min(120%, 620px);
   height: auto;
   pointer-events: none;
   z-index: 0;
@@ -694,7 +734,7 @@
 .voices-grid__photo-card {
   position: relative;
   z-index: 1;
-  width: min(100%, 400px);
+  width: min(100%, 500px);
   aspect-ratio: 472 / 376;
   border-radius: 20px;
   overflow: hidden;
@@ -706,7 +746,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* A Glimpse of Vyuga Bento Grid */
