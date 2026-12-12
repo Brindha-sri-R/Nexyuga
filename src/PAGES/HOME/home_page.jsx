@@ -23,22 +23,22 @@ const MISSION_VISION_PILLARS = [
   {
     eyebrow: 'OUR MISSION',
     title: 'Better Opportunities Begin With Better Solutions',
-    desc: 'Developing accessible, affordable products through human-centred design to promote everyday independence.',
+    desc: 'Human-centred, affordable products for daily independence.',
   },
   {
     eyebrow: 'OUR APPROACH',
     title: 'Rethinking Everyday Challenges',
-    desc: 'Understanding real needs and turning inclusive ideas into practical assistive technologies.',
+    desc: 'Turning real-world needs into practical assistive tech.',
   },
   {
     eyebrow: 'OUR VISION',
     title: 'Building Products for a More Inclusive World',
-    desc: 'A future where accessibility is part of everyday life and everyone learns and grows without limits.',
+    desc: 'Making accessibility part of everyday learning and growth.',
   },
   {
     eyebrow: 'OUR SOLUTIONS',
     title: 'Vithara & Knotnex Ecosystem',
-    desc: 'From tactile-audio learning resources to community connections that open up new possibilities.',
+    desc: 'Tactile-audio tools and community support that empower.',
   },
 ];
 
@@ -301,9 +301,9 @@ export default function HomePage({ onNavigate }) {
               <button
                 type="button"
                 className="home-about__cta"
-                onClick={() => navigate('/about')}
+                onClick={() => navigate('/our-journey')}
               >
-                About Us <span aria-hidden="true">→</span>
+                Explore Our Story <span aria-hidden="true">→</span>
               </button>
             </ScrollReveal>
           </div>

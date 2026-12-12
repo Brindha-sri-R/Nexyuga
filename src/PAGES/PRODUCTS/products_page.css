@@ -369,7 +369,7 @@
   flex-direction: column;
   gap: 14px;
   transform: translateY(calc((1 - var(--slide-idx, 0)) * var(--slide-step, 134px)));
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -387,7 +387,7 @@
   border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow: 0 10px 28px rgba(45, 36, 28, 0.12);
   backdrop-filter: blur(8px);
-  transition: opacity 0.55s ease, filter 0.55s ease, transform 0.55s ease;
+  transition: opacity 0.95s ease, filter 0.95s ease, transform 0.95s ease;
 }
 
 .adaptive-card__slide--ghost {
@@ -472,6 +472,7 @@
   .vithara-hero__grid {
     grid-template-columns: 1fr;
   }
+
   .vithara-demo-head__right {
     align-items: flex-start;
   }
@@ -482,55 +483,68 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
+
   .vithara-pillar__title {
     font-size: 13px;
   }
+
   .vithara-pillar__desc {
     font-size: 11px;
   }
+
   .braille-book__pages {
     grid-template-columns: 1fr;
     min-height: auto;
   }
+
   .adaptive-card__stage {
     --slide-step: 76px;
     right: 3%;
     width: 48%;
     height: 170px;
   }
+
   .adaptive-card__track {
     gap: 8px;
   }
+
   .adaptive-card__slide {
     min-height: 68px;
     padding: 8px;
     gap: 8px;
     border-radius: 10px;
   }
+
   .adaptive-card__icon-box {
     flex: 0 0 42px;
     height: 42px;
   }
+
   .adaptive-card__icon-box svg {
     width: 24px;
     height: 24px;
   }
+
   .adaptive-card__slide-text h3 {
     font-size: 11px;
   }
+
   .adaptive-card__slide-text p {
     font-size: 9px;
     line-height: 1.25;
   }
+
   .adaptive-card__dots {
     bottom: 6px;
     padding: 3px 8px;
     gap: 8px;
   }
+
   .adaptive-card__dot {
     width: 6px;
     height: 6px;
   }
+
   .adaptive-card__dot--active {
     width: 7px;
     height: 7px;

@@ -79,7 +79,7 @@ export default function ProductsPage({ onNavigate }) {
 
     const timer = window.setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % ENV_SLIDES.length);
-    }, 2400);
+    }, 4200);
 
     let ctx;
     if (envSectionRef.current) {
@@ -91,7 +91,7 @@ export default function ProductsPage({ onNavigate }) {
             end: 'bottom 30%',
             scrub: true,
             onUpdate: (self) => {
-              const nextIdx = Math.floor(self.progress * 6) % ENV_SLIDES.length;
+              const nextIdx = Math.floor(self.progress * 3) % ENV_SLIDES.length;
               setSlideIdx((prev) => (prev === nextIdx ? prev : nextIdx));
             },
           },

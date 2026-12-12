@@ -1,5 +1,5 @@
 .events-slide {
-  min-height: 100svh;
+  min-height: calc(100svh / 0.9);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -14,12 +14,12 @@
 }
 
 .events-slide--carnival {
-  justify-content: space-evenly;
-  padding-block: clamp(24px, 3vw, 40px);
+  justify-content: space-between;
+  padding-block: clamp(28px, 3.5vw, 48px);
 }
 
-.events-slide--carnival .events-section {
-  padding-block: clamp(16px, 2.2vw, 28px);
+.events-slide--carnival .stats-bar {
+  margin-top: auto;
 }
 
 .events-slide--vithara,
@@ -284,7 +284,7 @@
   z-index: 1;
   background: var(--green-primary);
   border-radius: 36px;
-  box-shadow: var(--shadow-sponsor-card);
+  box-shadow: none;
   padding: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 48px) 84px;
   overflow: hidden;
   display: flex;
@@ -292,14 +292,11 @@
   align-items: center;
   gap: 32px;
   flex-wrap: wrap;
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.45s ease;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .sponsors-wrap:hover .sponsors-card {
-  transform: translateY(-8px) scale(1.012);
-  box-shadow: 0px 10px 24px rgba(21, 64, 33, 0.24),
-    0px 28px 60px -10px #154021;
+  transform: translateY(-6px) scale(1.008);
 }
 
 .sponsors-card__blob {

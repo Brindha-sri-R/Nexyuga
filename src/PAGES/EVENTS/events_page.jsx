@@ -106,9 +106,8 @@ export default function EventsPage({ onNavigate }) {
         <Marquee />
       </div>
 
-      {/* Slide 2: The Ability Carnival + Sponsors */}
-      <div className="events-slide events-slide--carnival" id="ability-carnival">
-        <section className="events-section">
+      {/* Slide 2: The Ability Carnival */}
+      <section className="events-section events-slide events-slide--carnival" id="ability-carnival">
         <div className="container">
           <ScrollReveal variant="up">
             <SectionHeader
@@ -166,8 +165,8 @@ export default function EventsPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* Our Sponsors */}
-      <section className="events-section events-section--sponsors">
+      {/* Slide 3: Our Sponsors */}
+      <section className="events-section events-slide events-slide--sponsors">
         <div className="container sponsors-wrap">
           <div className="sponsors-top-bars" aria-hidden="true">
             <span className="sponsors-top-bars__sm" />
@@ -228,9 +227,7 @@ export default function EventsPage({ onNavigate }) {
         </div>
       </section>
 
-      </div>
-
-      {/* Slide 3: A Step Towards Inclusion / Introduced Vithara */}
+      {/* Slide 4: A Step Towards Inclusion / Introduced Vithara */}
       <section className="events-section vithara-section events-slide events-slide--vithara">
         <img
           src={ASSETS.events.vitharaCurve}
@@ -457,7 +454,7 @@ export default function EventsPage({ onNavigate }) {
         <div className="container impact-ahead">
           <PillBadge
             label="The Impact Ahead"
-            icon={<RoadPathIcon size={16} color="#2F3715" />}
+            icon={<RoadPathIcon size={22} color="#2F3715" />}
           />
           <h2 className="impact-ahead__title">
             The Event Ended.
@@ -476,7 +473,7 @@ export default function EventsPage({ onNavigate }) {
               return (
                 <article className="impact-card" key={pillar.id}>
                   <div className="impact-card__head">
-                    <IconComp size={22} color="#164021" />
+                    <IconComp size={24} color="#164021" strokeWidth={1.6} />
                     <h3>{pillar.title}</h3>
                   </div>
                   <p className="impact-card__desc">{pillar.description}</p>
