@@ -734,8 +734,8 @@
 .voices-grid__photo-card {
   position: relative;
   z-index: 1;
-  width: min(100%, 500px);
-  aspect-ratio: 472 / 376;
+  width: min(100%, 420px);
+  aspect-ratio: 380 / 430;
   border-radius: 20px;
   overflow: hidden;
   transform: rotate(5deg);

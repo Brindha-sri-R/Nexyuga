@@ -1,11 +1,23 @@
 /* 1. Hero Section */
 .home-hero {
   position: relative;
+  box-sizing: border-box;
+  min-height: calc(100vh - 44px);
+  min-height: calc(100svh - 44px);
+  display: flex;
+  flex-direction: column;
   background-color: var(--green-primary);
   color: #ffffff;
   padding-top: clamp(92px, 9vw, 128px);
   padding-bottom: 0;
   overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    min-height: calc((100vh / 0.9) - 44px);
+    min-height: calc((100svh / 0.9) - 44px);
+  }
 }
 
 .home-hero__rings {
@@ -45,6 +57,7 @@
 .home-hero__inner {
   position: relative;
   z-index: 1;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -90,7 +103,7 @@
 .home-hero__visual {
   width: min(400px, 100%);
   height: 290px;
-  margin-top: 20px;
+  margin-top: auto;
   display: flex;
   align-items: flex-end;
   justify-content: center;

@@ -8,14 +8,16 @@
 
 @media (min-width: 1024px) {
   .footer {
-    zoom: 1.1111;
-    min-height: 90svh;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
 
   .footer__inner {
+    zoom: calc(1 / 0.9);
     flex: 1;
     justify-content: space-between;
   }

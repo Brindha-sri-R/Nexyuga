@@ -33,8 +33,19 @@
 
 .journey-hero {
   position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
   padding-block: clamp(112px, 11vw, 148px) clamp(56px, 8vw, 96px);
   overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .journey-slide,
+  .journey-hero {
+    min-height: calc(100vh / 0.9);
+    min-height: calc(100svh / 0.9);
+  }
 }
 
 .journey-hero__grid {
@@ -343,41 +354,8 @@
 }
 
 @media (max-width: 560px) {
-  .journey-slide {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .journey-slide--timeline {
-    justify-content: space-between;
-    padding-bottom: clamp(24px, 3vw, 44px);
-  }
-
-  .journey-recognised-head {
-    padding-top: clamp(20px, 2.5vw, 32px);
-  }
-
-  .journey-slide--path {
-    padding: 0;
-    justify-content: stretch;
-  }
-
-  .journey-slide--beyond {
-    justify-content: space-evenly;
-    padding-block: clamp(32px, 4vw, 56px);
-    gap: clamp(24px, 3vw, 40px);
-  }
-
-  @media (max-width: 960px) {
-    .journey-slide {
-      min-height: auto;
-    }
-  }
-
   .journey-hero {
-    padding-block: 28px 40px;
+    padding-block: 108px 40px;
   }
 
   .journey-hero__content {
