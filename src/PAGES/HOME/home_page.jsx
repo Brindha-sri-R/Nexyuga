@@ -86,6 +86,23 @@ function PlayBadge() {
   );
 }
 
+const ECOSYSTEM_PARTNERS = [
+  { name: 'IIMA Ventures', sub: 'IIM Ahmedabad' },
+  { name: 'Jubilant Bhartia', sub: 'Foundation' },
+  { name: 'AIM', sub: 'Atal Innovation Mission' },
+  { name: 'AssisTech', sub: 'Foundation' },
+  { name: 'UNDP', sub: 'India' },
+  { name: 'Citi Foundation', sub: 'Citi' },
+  { name: 'NITI Aayog', sub: 'Govt. of India' },
+  { name: 'Bharat Rising', sub: 'Impact Network' },
+  { name: 'CII', sub: 'Confederation of Indian Industry' },
+  { name: 'Yi', sub: 'Young Indians' },
+  { name: 'StartupTN', sub: 'Tamil Nadu' },
+  { name: 'DST NIDHI', sub: 'Dept. of Science & Tech' },
+  { name: 'TBI-KEC', sub: 'Incubating Success' },
+  { name: 'IIT Madras', sub: 'Research Park' },
+];
+
 export default function HomePage({ onNavigate }) {
   const [slideIdx, setSlideIdx] = useState(0);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
@@ -93,7 +110,7 @@ export default function HomePage({ onNavigate }) {
   const heroRef = useRef(null);
   const statsRef = useRef(null);
   const currentSlide = WHAT_WE_DO_SLIDES[slideIdx];
-  const supporterLoop = [...ASSETS.home.supporters, ...ASSETS.home.supporters];
+  const supporterLoop = [...ECOSYSTEM_PARTNERS, ...ECOSYSTEM_PARTNERS];
 
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
@@ -545,14 +562,17 @@ export default function HomePage({ onNavigate }) {
 
         <div className="home-supporters__marquee">
           <div className="home-supporters__track">
-            {supporterLoop.map((logoSrc, idx) => (
-              <div key={`${logoSrc}-${idx}`} className="home-supporters__logo-box">
-                <SmartImage
-                  src={logoSrc}
-                  alt={`Supporter ${(idx % ASSETS.home.supporters.length) + 1}`}
-                  fallbackLabel={`Partner ${(idx % ASSETS.home.supporters.length) + 1}`}
-                  className="home-supporters__logo"
-                />
+            {supporterLoop.map((partner, idx) => (
+              <div
+                key={`${partner.name}-${idx}`}
+                className="home-supporters__logo-box home-supporters__partner-badge"
+              >
+                <span className="home-supporters__partner-name">
+                  {partner.name}
+                </span>
+                <span className="home-supporters__partner-sub">
+                  {partner.sub}
+                </span>
               </div>
             ))}
           </div>

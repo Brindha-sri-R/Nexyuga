@@ -879,12 +879,35 @@
 }
 
 .home-supporters__logo-box {
-  width: 120px;
-  height: 40px;
+  width: auto;
+  min-width: 156px;
+  height: 58px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background-color: #ffffff;
   flex-shrink: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.home-supporters__partner-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #164021;
+  white-space: nowrap;
+}
+
+.home-supporters__partner-sub {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #4b5563;
+  white-space: nowrap;
 }
 
 .home-supporters__logo {

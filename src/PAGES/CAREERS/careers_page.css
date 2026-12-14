@@ -1,5 +1,7 @@
 .careers-hero {
   position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
   min-height: 100svh;
   background: var(--green-primary);
   color: #ffffff;
@@ -10,6 +12,13 @@
   align-items: center;
   padding-top: clamp(88px, 8vw, 108px);
   padding-bottom: 84px;
+}
+
+@media (min-width: 1024px) {
+  .careers-hero {
+    min-height: calc(100vh / 0.9);
+    min-height: calc(100svh / 0.9);
+  }
 }
 
 .careers-hero__ring {

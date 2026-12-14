@@ -5,16 +5,22 @@ import { ASSETS } from '../DATA/assets';
 import { AWARDS } from '../DATA/journey_data';
 import './awards_showcase.css';
 
+const PATH_FRAMES = [
+  '/images/path_1.png',
+  '/images/path_2.png',
+  '/images/path_3.png',
+];
+
 // Measured camera stops & card positions along all 8 winding road stones (top -> bottom)
 const ROAD_STOPS = [
-  { scale: 1.34, xPercent: 0, yPercent: 7, side: 'right', top: '40%', left: '50%' },
-  { scale: 1.40, xPercent: 4, yPercent: 4, side: 'left', top: '38%', left: '12%' },
-  { scale: 1.42, xPercent: -4, yPercent: 2, side: 'right', top: '42%', left: '50%' },
-  { scale: 1.38, xPercent: 4, yPercent: 0, side: 'left', top: '44%', left: '13%' },
-  { scale: 1.40, xPercent: -3, yPercent: -2, side: 'right', top: '45%', left: '50%' },
-  { scale: 1.36, xPercent: 3, yPercent: -4, side: 'left', top: '46%', left: '14%' },
-  { scale: 1.32, xPercent: -2, yPercent: -6, side: 'right', top: '44%', left: '48%' },
-  { scale: 1.26, xPercent: 2, yPercent: -8, side: 'left', top: '46%', left: '16%' },
+  { scale: 1.04, xPercent: 0, yPercent: 0, side: 'right', top: '42%', left: '52%', bg: PATH_FRAMES[0] },
+  { scale: 1.04, xPercent: 0, yPercent: 0, side: 'left', top: '38%', left: '14%', bg: PATH_FRAMES[1] },
+  { scale: 1.04, xPercent: 0, yPercent: 0, side: 'right', top: '42%', left: '50%', bg: PATH_FRAMES[2] },
+  { scale: 1.12, xPercent: 2, yPercent: -2, side: 'left', top: '44%', left: '14%', bg: PATH_FRAMES[1] },
+  { scale: 1.14, xPercent: -2, yPercent: -3, side: 'right', top: '45%', left: '50%', bg: PATH_FRAMES[2] },
+  { scale: 1.10, xPercent: 2, yPercent: -4, side: 'left', top: '46%', left: '14%', bg: PATH_FRAMES[0] },
+  { scale: 1.08, xPercent: -1, yPercent: -4, side: 'right', top: '44%', left: '48%', bg: PATH_FRAMES[1] },
+  { scale: 1.04, xPercent: 0, yPercent: -3, side: 'left', top: '46%', left: '16%', bg: PATH_FRAMES[2] },
 ];
 
 export default function AwardsShowcase() {
@@ -36,8 +42,10 @@ export default function AwardsShowcase() {
 
     mm.add('(min-width: 901px)', () => {
       const cards = gsap.utils.toArray('.award-popup--step', stage);
+      const frames = gsap.utils.toArray('.journey-road__frame', stage);
 
       gsap.set(camera, { scale: 1, xPercent: 0, yPercent: 0 });
+      gsap.set(frames, { opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' });
       gsap.set(cards, { opacity: 0, scale: 0.92, y: 16 });
 
       const tl = gsap.timeline({
@@ -58,10 +66,11 @@ export default function AwardsShowcase() {
         ease: 'none',
       });
 
-      // 2. Sequential stone-by-stone camera pan/zoom + overlapping card crossfades
+      // 2. Sequential stone-by-stone camera pan/zoom + path_1/2/3 frame & card crossfades
       ROAD_STOPS.forEach((stop, idx) => {
         const card = cards[idx];
         const prevCard = idx > 0 ? cards[idx - 1] : null;
+        const frameIdx = PATH_FRAMES.indexOf(stop.bg);
 
         if (prevCard) {
           tl.to(
@@ -77,6 +86,19 @@ export default function AwardsShowcase() {
           );
         }
 
+        frames.forEach((f, fIdx) => {
+          tl.to(
+            f,
+            {
+              opacity: fIdx === frameIdx ? 1 : 0,
+              clipPath: fIdx === frameIdx ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)',
+              duration: 0.55,
+              ease: 'power1.inOut',
+            },
+            prevCard ? '<' : '>'
+          );
+        });
+
         tl.to(
           camera,
           {
@@ -86,7 +108,7 @@ export default function AwardsShowcase() {
             duration: 0.85,
             ease: 'power1.inOut',
           },
-          prevCard ? '<0.1' : '>'
+          '<'
         );
 
         if (card) {
@@ -120,6 +142,17 @@ export default function AwardsShowcase() {
       }
 
       tl.to(
+        frames,
+        {
+          opacity: 0,
+          clipPath: 'inset(0% 0% 100% 0%)',
+          duration: 0.5,
+          ease: 'power1.out',
+        },
+        '<0.1'
+      );
+
+      tl.to(
         camera,
         {
           scale: 1,
@@ -128,7 +161,7 @@ export default function AwardsShowcase() {
           duration: 0.9,
           ease: 'power1.out',
         },
-        '<0.1'
+        '<'
       );
     });
 
@@ -160,6 +193,16 @@ export default function AwardsShowcase() {
             fallbackLabel="Our Journey Path"
             className="journey-path-stage__bg"
           />
+          {PATH_FRAMES.map((src, idx) => (
+            <img
+              key={src}
+              src={src}
+              alt=""
+              aria-hidden="true"
+              className="journey-road__frame"
+              style={{ zIndex: idx + 1 }}
+            />
+          ))}
         </div>
 
         {/* Desktop sharp award cards synchronized with master timeline */}

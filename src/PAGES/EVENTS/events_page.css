@@ -14,12 +14,18 @@
 }
 
 .events-slide--carnival {
-  justify-content: space-between;
-  padding-block: clamp(28px, 3.5vw, 48px);
+  min-height: auto;
+  justify-content: center;
+  padding-block: clamp(40px, 5vw, 64px);
+}
+
+.events-slide--sponsors {
+  min-height: auto;
+  padding-block: clamp(24px, 3.5vw, 48px);
 }
 
 .events-slide--carnival .stats-bar {
-  margin-top: auto;
+  margin-top: 36px;
 }
 
 .events-slide--vithara,
@@ -467,7 +473,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 235px;
+  top: 305px;
   width: 100%;
   height: auto;
   max-height: 240px;
@@ -491,8 +497,8 @@
 
 .vithara-grid__book {
   position: absolute;
-  left: 49%;
-  bottom: -16px;
+  left: 50%;
+  bottom: 36px;
   transform: translateX(-50%);
   width: 148px;
   height: auto;
@@ -725,7 +731,7 @@
 
 .voices-grid__curve-img {
   position: absolute;
-  width: min(120%, 620px);
+  width: min(125%, 560px);
   height: auto;
   pointer-events: none;
   z-index: 0;
@@ -734,7 +740,7 @@
 .voices-grid__photo-card {
   position: relative;
   z-index: 1;
-  width: min(100%, 420px);
+  width: min(100%, 340px);
   aspect-ratio: 380 / 430;
   border-radius: 20px;
   overflow: hidden;

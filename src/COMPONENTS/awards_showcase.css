@@ -24,7 +24,8 @@
   will-change: transform;
 }
 
-.journey-path-stage__bg {
+.journey-path-stage__bg,
+.journey-road__frame {
   display: block;
   width: 100%;
   height: 100%;
@@ -32,6 +33,13 @@
   min-height: 100svh;
   object-fit: cover;
   object-position: center bottom;
+}
+
+.journey-road__frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (min-width: 1024px) {
