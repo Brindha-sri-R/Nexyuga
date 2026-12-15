@@ -42,7 +42,21 @@ const FOOTER_COLUMNS = [
   },
 ];
 
-export default function Footer() {
+const FOOTER_ROUTE_MAP = {
+  'NEX-Touch Tablet': 'products',
+  'NEX-Slate Digital': 'products',
+  'Braille Audio Engine': 'products',
+  'Tactile Display': 'products',
+  'Assistive Sandbox': 'product-2',
+  'About Us': 'our-journey',
+  Careers: 'careers',
+  Blog: 'events',
+  'Press Kit': 'events',
+  Contact: 'careers',
+  Community: 'events',
+};
+
+export default function Footer({ onNavigate }) {
   return (
     <footer className="footer" id="footer-cta">
       <div className="container footer__inner">
@@ -57,7 +71,16 @@ export default function Footer() {
             </p>
           </div>
 
-          <a href="#footer-cta" className="footer__cta">
+          <a
+            href="#careers"
+            className="footer__cta"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('careers');
+              }
+            }}
+          >
             <span className="footer__cta-icon" aria-hidden="true">
               <ChevronRightIcon size={14} color="#111111" />
             </span>
@@ -74,7 +97,17 @@ export default function Footer() {
               <ul className="footer__list">
                 {col.links.map((label) => (
                   <li key={label}>
-                    <a href={`#${label.toLowerCase().replace(/\s+/g, '-')}`} className="footer__link">
+                    <a
+                      href={`#${label.toLowerCase().replace(/\s+/g, '-')}`}
+                      className="footer__link"
+                      onClick={(e) => {
+                        const target = FOOTER_ROUTE_MAP[label];
+                        if (target && onNavigate) {
+                          e.preventDefault();
+                          onNavigate(target);
+                        }
+                      }}
+                    >
                       {label}
                     </a>
                   </li>

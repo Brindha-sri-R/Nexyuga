@@ -19,7 +19,7 @@ const NAV_ITEMS = [
       },
       {
         id: 'product-2',
-        label: 'Product 2',
+        label: 'KnotKnex',
         sub: 'Upcoming Innovation',
         Icon: CpuChipIcon,
       },
@@ -176,9 +176,13 @@ export default function Navbar({ activePage, onNavigate }) {
         </div>
 
         <a
-          href="#footer-cta"
+          href="#careers"
           className={`navbar__cta navbar__cta--desktop ${activePage === 'events' ? 'navbar__cta--glass' : ''
             }`}
+          onClick={(e) => {
+            e.preventDefault();
+            handleNav('careers');
+          }}
         >
           {ctaLabel}
         </a>
@@ -236,9 +240,12 @@ export default function Navbar({ activePage, onNavigate }) {
             );
           })}
           <a
-            href="#footer-cta"
+            href="#careers"
             className="navbar__cta"
-            onClick={() => setMenuOpen(false)}
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('careers');
+            }}
           >
             {ctaLabel}
           </a>

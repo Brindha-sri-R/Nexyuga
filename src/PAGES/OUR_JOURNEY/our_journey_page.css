@@ -119,7 +119,7 @@
 .timeline-band {
   position: relative;
   background: var(--green-primary);
-  padding-block: 28px 32px;
+  padding-block: 28px 96px;
   overflow: hidden;
 }
 

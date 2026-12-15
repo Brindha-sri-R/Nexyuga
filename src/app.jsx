@@ -71,7 +71,7 @@ export default function App() {
       <PageLoader visible={isLoading} />
       <Navbar activePage={activePage} onNavigate={handleNavigate} />
       <main>{renderPage()}</main>
-      <Footer />
+      <Footer onNavigate={handleNavigate} />
     </div>
   );
 }
