@@ -73,8 +73,8 @@ export const ASSETS = {
     heroVisual: '/images/home_hero_character.svg',
     moments: '/images/home_moments.svg',
     aboutCards: [
-      '/images/home_about_1.jpg',
-      '/images/home_about_2.jpg',
+      '/images/aboutus_1.svg',
+      '/images/aboutus_2.svg',
       '/images/home_about_3.jpg',
     ],
     whatWeDoSlides: [

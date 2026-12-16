@@ -179,10 +179,10 @@
 }
 
 .home-about__img {
-  width: 100%;
+  width: 70%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: top;
   display: block;
 }
 
@@ -269,6 +269,46 @@
   background-color: #ffffff;
   border: 3px solid #a3e635;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.home-about__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-about__highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: #f4f7f5;
+  border: 1px solid rgba(23, 58, 37, 0.08);
+}
+
+.home-about__highlight-dot {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background-color: #84cc16;
+  box-shadow: 0 0 0 4px rgba(132, 204, 22, 0.18);
+}
+
+.home-about__highlight-title {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #173a25;
+}
+
+.home-about__highlight-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #4b5563;
 }
 
 .home-about__cta {
@@ -564,9 +604,11 @@
 .home-mv__timeline {
   position: relative;
   width: 100%;
+  max-width: 780px;
+  margin-inline: auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
   padding-top: 8px;
 }
 
@@ -650,8 +692,8 @@
 
 @media (max-width: 600px) {
   .home-mv__timeline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 }
 
@@ -827,8 +869,8 @@
 
 /* 8. Our Supporters */
 .home-supporters {
-  background: radial-gradient(circle at 50% 45%, #2a8242 0%, #2d693d 69%, #2e5e3b 100%);
-  color: #ffffff;
+  background: #ffffff;
+  color: #173a25;
   padding-block: 72px 64px;
   overflow: hidden;
   content-visibility: auto;
@@ -847,7 +889,7 @@
   font-size: 24px;
   font-weight: 500;
   line-height: 32px;
-  color: #ffffff;
+  color: #173a25;
 }
 
 .home-supporters__desc {
@@ -855,7 +897,7 @@
   font-family: var(--font-inter);
   font-size: 14px;
   line-height: 24px;
-  color: rgba(255, 255, 255, 0.92);
+  color: #4b5563;
 }
 
 .home-supporters__marquee {
@@ -884,21 +926,25 @@
   height: 58px;
   padding: 8px 18px;
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: transparent;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
+}
+
+.home-supporters__logo-box img {
+  display: block;
 }
 
 .home-supporters__partner-name {
   font-size: 14px;
   font-weight: 700;
   line-height: 1.15;
-  color: #164021;
+  color: #173a25;
   white-space: nowrap;
 }
 
@@ -1020,8 +1066,23 @@
 
 /* Responsive */
 @media (max-width: 900px) {
-  .home-about {
+  .home-about,
+  .home-about__grid {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .home-about__visuals {
+    padding-top: 0;
+  }
+
+  .home-about__stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .home-about__stat-divider {
+    display: none;
   }
 
   .home-stats {
@@ -1040,10 +1101,15 @@
 
   .home-what-we-do__card {
     margin-right: 0;
+    padding: 24px 20px;
+  }
+
+  .home-what-we-do__actions {
+    flex-wrap: wrap;
   }
 
   .home-what-we-do__media {
-    height: 400px;
+    height: 360px;
   }
 
   .home-action-grid {
@@ -1052,6 +1118,32 @@
 }
 
 @media (max-width: 600px) {
+  .home-about__top-photo-wrap {
+    width: 100%;
+  }
+
+  .home-about__seal {
+    width: 72px;
+    height: 72px;
+    right: 8px;
+    bottom: -14px;
+  }
+
+  .home-about__stats-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .home-supporters {
+    padding-block: 48px 44px;
+  }
+
+  .home-supporters__logo-box {
+    min-width: 120px;
+    height: 48px;
+    padding: 6px 12px;
+  }
+
   .home-about__mosaic {
     gap: 10px;
   }
@@ -1062,6 +1154,10 @@
 
   .home-about__col--tall {
     height: 250px;
+  }
+
+  .home-what-we-do__media {
+    height: 260px;
   }
 
   .home-action-grid {

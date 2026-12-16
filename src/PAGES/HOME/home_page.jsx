@@ -26,19 +26,9 @@ const MISSION_VISION_PILLARS = [
     desc: 'Human-centred, affordable products for daily independence.',
   },
   {
-    eyebrow: 'OUR APPROACH',
-    title: 'Rethinking Everyday Challenges',
-    desc: 'Turning real-world needs into practical assistive tech.',
-  },
-  {
     eyebrow: 'OUR VISION',
     title: 'Building Products for a More Inclusive World',
     desc: 'Making accessibility part of everyday learning and growth.',
-  },
-  {
-    eyebrow: 'OUR SOLUTIONS',
-    title: 'Vithara & Knotnex Ecosystem',
-    desc: 'Tactile-audio tools and community support that empower.',
   },
 ];
 
@@ -87,20 +77,21 @@ function PlayBadge() {
 }
 
 const ECOSYSTEM_PARTNERS = [
-  { name: 'IIMA Ventures', sub: 'IIM Ahmedabad' },
-  { name: 'Jubilant Bhartia', sub: 'Foundation' },
-  { name: 'AIM', sub: 'Atal Innovation Mission' },
-  { name: 'AssisTech', sub: 'Foundation' },
-  { name: 'UNDP', sub: 'India' },
-  { name: 'Citi Foundation', sub: 'Citi' },
+  { name: 'IIMA Ventures', sub: 'IIM Ahmedabad', image: '/images/IIMA.png' },
+  { name: 'Jubilant Bhartia', sub: 'Foundation', image: '/images/Jubilian.png' },
+  { name: 'AIM', sub: 'Atal Innovation Mission', image: '/images/AIM.png' },
+  { name: 'AssisTech', sub: 'Foundation', image: '/images/assis.png' },
+  { name: 'UNDP', sub: 'India', image: '/images/UNDP.png' },
+  { name: 'Citi Foundation', sub: 'Citi', image: '/images/CITI.png' },
   { name: 'NITI Aayog', sub: 'Govt. of India' },
-  { name: 'Bharat Rising', sub: 'Impact Network' },
-  { name: 'CII', sub: 'Confederation of Indian Industry' },
-  { name: 'Yi', sub: 'Young Indians' },
-  { name: 'StartupTN', sub: 'Tamil Nadu' },
-  { name: 'DST NIDHI', sub: 'Dept. of Science & Tech' },
-  { name: 'TBI-KEC', sub: 'Incubating Success' },
-  { name: 'IIT Madras', sub: 'Research Park' },
+  { name: 'Bharat Rising', sub: 'Impact Network', image: '/images/bharat rising.png' },
+  { name: 'CII', sub: 'Confederation of Indian Industry', image: '/images/CII.png' },
+  { name: 'Yi', sub: 'Young Indians', image: '/images/young indians.png' },
+  { name: 'StartupTN', sub: 'Tamil Nadu', image: '/images/startupTN.png' },
+  { name: 'DST NIDHI', sub: 'Dept. of Science & Tech', image: '/images/DST nindhi.png' },
+  { name: 'TBI-KEC', sub: 'Incubating Success', image: '/images/TBI-KEC.png' },
+  { name: 'IIT Madras', sub: 'Research Park', image: '/images/TM park.png' },
+  { name: 'Tech4', sub: 'Innovation Partner', image: '/images/tech4.png' },
 ];
 
 export default function HomePage({ onNavigate }) {
@@ -292,24 +283,26 @@ export default function HomePage({ onNavigate }) {
                 meaningful possibilities through innovation.
               </p>
 
-              <div className="home-about__bars">
+              <div className="home-about__highlights">
                 {[
-                  { label: 'Our Mission — Inclusive Technology', pct: 95 },
-                  { label: 'Our Vision — Barrier-Free Learning', pct: 90 },
-                  { label: 'Our Approach — Accessible Innovation', pct: 92 },
+                  {
+                    title: 'Human-Centred Assistive Design',
+                    desc: 'Built alongside educators and learners for real daily independence.',
+                  },
+                  {
+                    title: 'Tactile, Braille & Audio Learning',
+                    desc: 'Multi-sensory tools that make foundational education intuitive.',
+                  },
+                  {
+                    title: 'Community-Driven Inclusion',
+                    desc: 'Connecting specially-abled talent with meaningful opportunities.',
+                  },
                 ].map((item) => (
-                  <div key={item.label} className="home-about__bar-item">
-                    <div className="home-about__bar-head">
-                      <span className="home-about__bar-label">{item.label}</span>
-                      <span className="home-about__bar-pct">{item.pct}%</span>
-                    </div>
-                    <div className="home-about__bar-track">
-                      <div
-                        className="home-about__bar-fill"
-                        style={{ width: `${item.pct}%` }}
-                      >
-                        <span className="home-about__bar-thumb" />
-                      </div>
+                  <div key={item.title} className="home-about__highlight-card">
+                    <span className="home-about__highlight-dot" aria-hidden="true" />
+                    <div>
+                      <h3 className="home-about__highlight-title">{item.title}</h3>
+                      <p className="home-about__highlight-desc">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -318,7 +311,7 @@ export default function HomePage({ onNavigate }) {
               <button
                 type="button"
                 className="home-about__cta"
-                onClick={() => navigate('/our-journey')}
+                onClick={() => onNavigate('our-journey')}
               >
                 Explore Our Story <span aria-hidden="true">→</span>
               </button>
@@ -348,7 +341,67 @@ export default function HomePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 5. Unified Our Mission & Vision */}
+      {/* 5. What We Do */}
+      <section className="section home-what-we-do-wrap">
+        <div
+          className="container home-what-we-do"
+          onMouseEnter={() => setIsCarouselPaused(true)}
+          onMouseLeave={() => setIsCarouselPaused(false)}
+          onFocus={() => setIsCarouselPaused(true)}
+          onBlur={() => setIsCarouselPaused(false)}
+        >
+          <ScrollReveal className="home-what-we-do__card" variant="left">
+            <PillBadge label="What we do" icon={<LightningBadgeIcon />} />
+            <div key={currentSlide.id} className="home-what-we-do__slide-body">
+              <h2 className="home-what-we-do__title">{currentSlide.heading}</h2>
+              <p className="home-what-we-do__desc">{currentSlide.desc}</p>
+              <div className="home-what-we-do__actions">
+                <ActionButton
+                  label={currentSlide.ctaLabel}
+                  variant="green"
+                  onClick={() => onNavigate(currentSlide.ctaRoute)}
+                />
+                <button
+                  type="button"
+                  className="home-what-we-do__secondary"
+                  onClick={() => onNavigate('careers')}
+                >
+                  Partner With Us
+                </button>
+              </div>
+            </div>
+            <div className="home-what-we-do__dots" role="tablist" aria-label="Product highlights">
+              {WHAT_WE_DO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === slideIdx}
+                  aria-label={`Show ${slide.id}`}
+                  className={`home-what-we-do__dot ${
+                    idx === slideIdx ? 'home-what-we-do__dot--active' : ''
+                  }`}
+                  onClick={() => setSlideIdx(idx)}
+                />
+              ))}
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal className="home-what-we-do__media" variant="right" delay={100}>
+            <div className="home-what-we-do__media-zoom">
+              <SmartImage
+                key={currentSlide.id}
+                src={currentSlide.image}
+                alt={currentSlide.imageLabel}
+                fallbackLabel={currentSlide.imageLabel}
+                className="home-what-we-do__img"
+              />
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 7. Unified Our Mission & Vision */}
       <section className="home-mv">
         <div className="container home-mv__inner">
           <ScrollReveal className="home-mv__head" variant="up">
@@ -460,7 +513,7 @@ export default function HomePage({ onNavigate }) {
             </div>
           </ScrollReveal>
 
-          {/* 4-Column Horizontal Timeline */}
+          {/* 2-Column Horizontal Timeline */}
           <div className="home-mv__timeline">
             <div className="home-mv__timeline-line" aria-hidden="true" />
             {MISSION_VISION_PILLARS.map((item, idx) => (
@@ -488,66 +541,6 @@ export default function HomePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 7. What We Do */}
-      <section className="section home-what-we-do-wrap">
-        <div
-          className="container home-what-we-do"
-          onMouseEnter={() => setIsCarouselPaused(true)}
-          onMouseLeave={() => setIsCarouselPaused(false)}
-          onFocus={() => setIsCarouselPaused(true)}
-          onBlur={() => setIsCarouselPaused(false)}
-        >
-          <ScrollReveal className="home-what-we-do__card" variant="left">
-            <PillBadge label="What we do" icon={<LightningBadgeIcon />} />
-            <div key={currentSlide.id} className="home-what-we-do__slide-body">
-              <h2 className="home-what-we-do__title">{currentSlide.heading}</h2>
-              <p className="home-what-we-do__desc">{currentSlide.desc}</p>
-              <div className="home-what-we-do__actions">
-                <ActionButton
-                  label={currentSlide.ctaLabel}
-                  variant="green"
-                  onClick={() => onNavigate(currentSlide.ctaRoute)}
-                />
-                <button
-                  type="button"
-                  className="home-what-we-do__secondary"
-                  onClick={() => onNavigate('careers')}
-                >
-                  Partner With Us
-                </button>
-              </div>
-            </div>
-            <div className="home-what-we-do__dots" role="tablist" aria-label="Product highlights">
-              {WHAT_WE_DO_SLIDES.map((slide, idx) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === slideIdx}
-                  aria-label={`Show ${slide.id}`}
-                  className={`home-what-we-do__dot ${
-                    idx === slideIdx ? 'home-what-we-do__dot--active' : ''
-                  }`}
-                  onClick={() => setSlideIdx(idx)}
-                />
-              ))}
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal className="home-what-we-do__media" variant="right" delay={100}>
-            <div className="home-what-we-do__media-zoom">
-              <SmartImage
-                key={currentSlide.id}
-                src={currentSlide.image}
-                alt={currentSlide.imageLabel}
-                fallbackLabel={currentSlide.imageLabel}
-                className="home-what-we-do__img"
-              />
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
       {/* 8. Our Supporters / Ecosystem */}
       <section className="home-supporters">
         <div className="container home-supporters__header">
@@ -567,12 +560,28 @@ export default function HomePage({ onNavigate }) {
                 key={`${partner.name}-${idx}`}
                 className="home-supporters__logo-box home-supporters__partner-badge"
               >
-                <span className="home-supporters__partner-name">
-                  {partner.name}
-                </span>
-                <span className="home-supporters__partner-sub">
-                  {partner.sub}
-                </span>
+                {partner.image ? (
+                  <img
+                    src={partner.image}
+                    alt={`${partner.name} ${partner.sub}`}
+                    style={{
+                      maxHeight: '56px',
+                      maxWidth: '150px',
+                      width: 'auto',
+                      height: 'auto',
+                      objectFit: 'contain',
+                    }}
+                  />
+                ) : (
+                  <>
+                    <span className="home-supporters__partner-name">
+                      {partner.name}
+                    </span>
+                    <span className="home-supporters__partner-sub">
+                      {partner.sub}
+                    </span>
+                  </>
+                )}
               </div>
             ))}
           </div>

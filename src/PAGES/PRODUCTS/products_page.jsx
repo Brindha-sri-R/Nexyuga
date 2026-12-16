@@ -198,9 +198,9 @@ export default function ProductsPage({ onNavigate }) {
 
             <div className="vithara-demo-head__right">
               <ActionButton
-                label="Explore Vithara"
+                label="Explore KnotKnex"
                 variant="green"
-                href="#vithara-env"
+                onClick={() => onNavigate('product-2')}
               />
               <div className="letter-switcher" aria-label="Select Braille letter">
                 <button
