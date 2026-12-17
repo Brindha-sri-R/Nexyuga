@@ -550,3 +550,9 @@
     height: 7px;
   }
 }
+
+@media (max-width: 420px) {
+  .vithara-pillars {
+    grid-template-columns: 1fr;
+  }
+}

@@ -6,24 +6,35 @@ import './awards_showcase.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Exact stone centers (% of our_journey_full.svg 1080x1532) from Stone 1 (bottom) to Stone 8 (top)
+// Uniform transition timings shared identically across all 8 milestones
+const TRANSITION = {
+  approach: 1.8,
+  settle: 0.35,
+  circleFade: 0.9,
+  cardFade: 1.85,
+  milestoneHold: 1.0,
+};
+
+// Exact stone centers (% of our_journey_full.svg 1080x1532) + winding road curve waypoints
 const MILESTONES = [
-  { id: 1, sx: 54.5, sy: 87.8, side: 'right', zoom: 1.38 },
-  { id: 2, sx: 33.5, sy: 76.2, side: 'left', zoom: 1.42 },
-  { id: 3, sx: 51.6, sy: 65.5, side: 'right', zoom: 1.44 },
-  { id: 4, sx: 58.0, sy: 49.9, side: 'right', zoom: 1.45 },
-  { id: 5, sx: 40.6, sy: 43.7, side: 'left', zoom: 1.45 },
-  { id: 6, sx: 43.9, sy: 32.9, side: 'left', zoom: 1.46 },
-  { id: 7, sx: 60.5, sy: 26.4, side: 'right', zoom: 1.46 },
-  { id: 8, sx: 49.4, sy: 18.5, side: 'right', zoom: 1.42 },
+  { id: 1, sx: 54.5, sy: 87.8, side: 'right', zoom: 1.38, stoneScale: 1.0, via: { sx: 58.0, sy: 92.0, zoom: 1.2 } },
+  { id: 2, sx: 33.5, sy: 76.2, side: 'left', zoom: 1.42, stoneScale: 0.94, via: { sx: 42.0, sy: 82.0, zoom: 1.4 } },
+  { id: 3, sx: 51.6, sy: 65.5, side: 'right', zoom: 1.44, stoneScale: 0.84, via: { sx: 36.5, sy: 70.5, zoom: 1.42 } },
+  { id: 4, sx: 58.0, sy: 49.9, side: 'right', zoom: 1.45, stoneScale: 0.8, via: { sx: 64.0, sy: 58.0, zoom: 1.44 } },
+  { id: 5, sx: 40.6, sy: 43.7, side: 'left', zoom: 1.45, stoneScale: 0.76, via: { sx: 49.0, sy: 46.5, zoom: 1.45 } },
+  { id: 6, sx: 43.9, sy: 32.9, side: 'left', zoom: 1.46, stoneScale: 0.68, via: { sx: 34.5, sy: 38.5, zoom: 1.45 } },
+  { id: 7, sx: 60.5, sy: 26.4, side: 'right', zoom: 1.46, stoneScale: 0.64, via: { sx: 57.5, sy: 29.5, zoom: 1.46 } },
+  { id: 8, sx: 49.4, sy: 18.5, side: 'right', zoom: 1.42, stoneScale: 0.56, via: { sx: 56.0, sy: 22.0, zoom: 1.44 } },
 ];
 
 export default function AwardsShowcase() {
   const stageRef = useRef(null);
   const viewportRef = useRef(null);
   const cameraRef = useRef(null);
+  const path0Ref = useRef(null);
   const glowRefs = useRef([]);
   const cardRefs = useRef([]);
+  const mobileCardRefs = useRef([]);
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
@@ -40,9 +51,11 @@ export default function AwardsShowcase() {
     mm.add('(min-width: 901px)', () => {
       const glows = glowRefs.current.filter(Boolean);
       const cards = cardRefs.current.filter(Boolean);
+      const path0 = path0Ref.current;
 
-      gsap.set(glows, { autoAlpha: 0, scale: 0.8 });
+      gsap.set(glows, { autoAlpha: 0 });
       gsap.set(cards, { autoAlpha: 0 });
+      if (path0) gsap.set(path0, { autoAlpha: 1 });
       gsap.set(camera, {
         x: 0,
         y: 0,
@@ -50,131 +63,193 @@ export default function AwardsShowcase() {
         transformOrigin: '0% 0%',
       });
 
-      const getStoneTransform = (m) => {
+      const getPointTransform = (sx, sy, zoom, side = 'right') => {
         const vw = viewport.clientWidth || window.innerWidth;
         const vh = viewport.clientHeight || window.innerHeight;
         const camW = camera.offsetWidth || vw;
         const camH = camera.offsetHeight || (camW * 1532) / 1080;
-        const s = m.zoom;
 
-        // Keep stone in lower-middle so larger card above/beside stays inside viewport below navbar
-        const targetVx = m.side === 'right' ? 0.42 : 0.58;
+        const targetVx = side === 'right' ? 0.42 : 0.58;
         const targetVy = 0.70;
 
-        let tx = vw * targetVx - (m.sx / 100) * camW * s;
-        let ty = vh * targetVy - (m.sy / 100) * camH * s;
+        let tx = vw * targetVx - (sx / 100) * camW * zoom;
+        let ty = vh * targetVy - (sy / 100) * camH * zoom;
 
-        // Clamp strictly so road/hill covers 100% of viewport and skips top 13% empty sky
-        const minTx = Math.min(0, vw - camW * s);
-        const minTy = Math.min(0, vh - camH * s);
-        const maxTy = -Math.round(camH * s * 0.12);
+        const minTx = Math.min(0, vw - camW * zoom);
+        const minTy = Math.min(0, vh - camH * zoom);
+        const maxTy = sy <= 22 ? 0 : -Math.round(camH * zoom * 0.12);
         tx = Math.max(minTx, Math.min(0, tx));
         ty = Math.max(minTy, Math.min(maxTy, ty));
 
-        return { x: tx, y: ty, scale: s };
-      };
-
-      const getScrollDistance = () => {
-        const bodyZoom = parseFloat(window.getComputedStyle(document.body).zoom) || 1;
-        return Math.round(viewport.clientHeight * 11 * bodyZoom);
+        return { x: tx, y: ty, scale: zoom };
       };
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: stage,
           start: 'top top',
-          end: () => `+=${getScrollDistance()}`,
-          pin: true,
-          pinType: 'fixed',
-          pinSpacing: true,
-          anticipatePin: 1,
-          scrub: 1.5,
+          end: 'bottom bottom',
+          scrub: 2.0,
+          snap: {
+            snapTo: 'labelsDirectional',
+            duration: { min: 0.75, max: 1.45 },
+            delay: 0.14,
+            ease: 'power2.inOut',
+          },
           invalidateOnRefresh: true,
         },
       });
 
-      // Initial wide composition hold
-      tl.to({}, { duration: 0.6 });
+      // Resting label 0: Initial wide road composition
+      tl.addLabel('intro');
 
       MILESTONES.forEach((m, idx) => {
         const glow = glows[idx];
         const card = cards[idx];
         if (!glow || !card) return;
 
-        // 1. Camera slowly approaches stone
+        // Fade out our_journey_path_0.svg as camera leaves starting stage for Stone 1
+        if (idx === 0 && path0) {
+          tl.to(path0, {
+            autoAlpha: 0,
+            duration: 0.45,
+            ease: 'power1.inOut',
+          });
+        }
+
+        // Fade out previous milestone card & stone shade smoothly as camera leaves
+        if (idx > 0) {
+          const prevGlow = glows[idx - 1];
+          const prevCard = cards[idx - 1];
+          tl.to(prevCard, {
+            autoAlpha: 0,
+            duration: TRANSITION.cardFade,
+            ease: 'power1.inOut',
+          });
+          tl.to(
+            prevGlow,
+            {
+              autoAlpha: 0,
+              duration: TRANSITION.cardFade,
+              ease: 'power1.inOut',
+            },
+            '<'
+          );
+        }
+
+        // Camera travels along winding road curve towards stone
+        if (m.via) {
+          tl.to(camera, {
+            x: () => getPointTransform(m.via.sx, m.via.sy, m.via.zoom, m.side).x,
+            y: () => getPointTransform(m.via.sx, m.via.sy, m.via.zoom, m.side).y,
+            scale: m.via.zoom,
+            duration: TRANSITION.approach,
+            ease: 'sine.inOut',
+          });
+        }
+
         tl.to(camera, {
-          x: () => getStoneTransform(m).x,
-          y: () => getStoneTransform(m).y,
+          x: () => getPointTransform(m.sx, m.sy, m.zoom, m.side).x,
+          y: () => getPointTransform(m.sx, m.sy, m.zoom, m.side).y,
           scale: m.zoom,
-          duration: 1.25,
-          ease: 'power2.inOut',
+          duration: TRANSITION.approach,
+          ease: 'power2.out',
         });
 
-        // 2. Camera settles briefly
-        tl.to({}, { duration: 0.2 });
+        // Camera settles
+        tl.to({}, { duration: TRANSITION.settle });
 
-        // 3. Green glow fades in
+        // Dark-green shade behind stone & award card fade in smoothly
         tl.to(glow, {
           autoAlpha: 1,
-          scale: 1,
-          duration: 0.45,
-          ease: 'power1.out',
+          duration: TRANSITION.circleFade,
+          ease: 'power1.inOut',
         });
 
-        // 4. Award card slowly fades in
         tl.to(
           card,
           {
             autoAlpha: 1,
-            duration: 0.75,
+            duration: TRANSITION.cardFade,
             ease: 'power1.inOut',
           },
-          '-=0.1'
+          '-=0.35'
         );
 
-        // 5. Hold phase with gentle scroll-driven glow pulse
-        tl.to(glow, {
-          scale: 1.15,
-          duration: 0.55,
-          ease: 'sine.inOut',
-        });
-        tl.to(glow, {
-          scale: 1.0,
-          duration: 0.55,
-          ease: 'sine.inOut',
-        });
-
-        // 6. Card slowly fades out
-        tl.to(card, {
-          autoAlpha: 0,
-          duration: 0.7,
-          ease: 'power1.inOut',
-        });
-
-        // 7. Green glow fades out before moving to next stone
-        tl.to(
-          glow,
-          {
-            autoAlpha: 0,
-            scale: 0.8,
-            duration: 0.45,
-            ease: 'power1.in',
-          },
-          '-=0.25'
-        );
+        // Resting snap label on this milestone
+        tl.addLabel(`milestone-${m.id}`);
+        tl.to({}, { duration: TRANSITION.milestoneHold });
       });
 
-      // 8. Final smooth zoom-out
+      // After 8th award: fade out Card 8 & highlight, return camera to starting stage (path_0)
+      const lastGlow = glows[MILESTONES.length - 1];
+      const lastCard = cards[MILESTONES.length - 1];
+      if (lastCard) {
+        tl.to(lastCard, {
+          autoAlpha: 0,
+          duration: TRANSITION.cardFade,
+          ease: 'power1.inOut',
+        });
+      }
+      if (lastGlow) {
+        tl.to(
+          lastGlow,
+          {
+            autoAlpha: 0,
+            duration: TRANSITION.circleFade,
+            ease: 'power1.inOut',
+          },
+          '-=0.2'
+        );
+      }
       tl.to(camera, {
         x: 0,
         y: 0,
         scale: 1,
-        duration: 1.2,
+        duration: 1.0,
         ease: 'power2.inOut',
       });
+      if (path0) {
+        tl.to(
+          path0,
+          {
+            autoAlpha: 1,
+            duration: 0.5,
+            ease: 'power1.inOut',
+          },
+          '-=0.4'
+        );
+      }
+      tl.addLabel('outro');
 
       return () => {
         tl.kill();
+      };
+    });
+
+    mm.add('(max-width: 900px)', () => {
+      const mCards = mobileCardRefs.current.filter(Boolean);
+      const triggers = [];
+
+      mCards.forEach((el) => {
+        gsap.set(el, { autoAlpha: 0.3, y: 18 });
+        const tween = gsap.to(el, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.55,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            end: 'top 45%',
+            scrub: 0.6,
+          },
+        });
+        if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
+      });
+
+      return () => {
+        triggers.forEach((st) => st.kill());
       };
     });
 
@@ -200,17 +275,30 @@ export default function AwardsShowcase() {
             onLoad={() => ScrollTrigger.refresh()}
           />
 
-          {/* Layer 2: Independent Green Stone Highlights */}
+          {/* Layer 2: Clean #124E36 Elliptical Shadow Beneath Stone */}
           <div className="journey-road__glows" aria-hidden="true">
             {MILESTONES.map((m, idx) => (
-              <span
-                key={`glow-${m.id}`}
-                ref={(el) => {
-                  glowRefs.current[idx] = el;
+              <div
+                key={`stone-${m.id}`}
+                className="journey-stone-anchor"
+                style={{
+                  left: `${m.sx}%`,
+                  top: `${m.sy}%`,
+                  transform: `translate(-50%, -50%) scale(${m.stoneScale})`,
                 }}
-                className="journey-stone-glow"
-                style={{ left: `${m.sx}%`, top: `${m.sy}%` }}
-              />
+              >
+                <span
+                  ref={(el) => {
+                    glowRefs.current[idx] = el;
+                  }}
+                  className="journey-stone-glow"
+                />
+                <img
+                  src="/images/our_journey_stone.svg"
+                  alt=""
+                  className="journey-stone-svg"
+                />
+              </div>
             ))}
           </div>
 
@@ -234,29 +322,44 @@ export default function AwardsShowcase() {
             ))}
           </div>
         </div>
+
+        <img
+          ref={path0Ref}
+          src="/images/our_journey_path_0.svg"
+          alt="Our journey wide hill and winding road"
+          className="journey-road__path0"
+          loading="eager"
+        />
       </div>
 
-      {/* Mobile & Reduced-Motion Fallback */}
+      {/* Mobile & Reduced-Motion Vertical Milestone Sequence */}
       <div className="journey-awards-mobile">
-        {AWARDS.map((award) => (
-          <article key={award.id} className="journey-award-mobile-card">
-            <div className="journey-award-card__logo-wrap">
-              <img
-                src={award.image}
-                alt={award.imageAlt}
-                className="journey-award-card__logo"
-              />
+        {MILESTONES.map((m, idx) => (
+          <article
+            key={`mobile-card-${m.id}`}
+            ref={(el) => {
+              mobileCardRefs.current[idx] = el;
+            }}
+            className="journey-award-mobile-card"
+          >
+            <div className="journey-award-mobile-head">
+              <span className="journey-award-mobile-step">
+                Milestone {String(m.id).padStart(2, '0')}
+              </span>
+              <span className="journey-award-mobile-stone" aria-hidden="true">
+                <img
+                  src="/images/our_jouney_stone_fade.svg"
+                  alt=""
+                  className="journey-award-mobile-fade"
+                />
+              </span>
             </div>
-            <div className="journey-award-card__body">
-              <h3 className="journey-award-card__title">{award.title}</h3>
-              <div className="journey-award-card__hosts">
-                {award.hosts.map((host) => (
-                  <span key={host} className="journey-award-card__host-pill">
-                    {host}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <img
+              src={`/images/journey_card_${m.id}.svg`}
+              alt={AWARDS[idx]?.title || `Milestone ${m.id} award`}
+              className="journey-award-mobile-svg"
+              loading="lazy"
+            />
           </article>
         ))}
       </div>

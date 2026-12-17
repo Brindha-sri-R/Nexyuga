@@ -1,21 +1,22 @@
 .journey-path-stage {
   position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
+  min-height: 1550svh;
   background-color: transparent;
 }
 
 .journey-road__viewport {
-  position: relative;
+  position: sticky;
+  top: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
   background-color: transparent;
 }
 
 @media (min-width: 1024px) {
-  .journey-path-stage {
+  .journey-road__viewport {
     height: calc(100vh / 0.9);
     height: calc(100svh / 0.9);
   }
@@ -43,29 +44,41 @@
   pointer-events: none;
 }
 
+.journey-stone-anchor {
+  position: absolute;
+  width: clamp(68px, 6.8vw, 98px);
+  aspect-ratio: 104 / 65;
+  z-index: 2;
+}
+
 .journey-stone-glow {
   position: absolute;
-  width: clamp(86px, 9.5vw, 138px);
-  height: clamp(50px, 5.6vw, 80px);
+  left: 50%;
+  top: 58%;
+  width: 156%;
+  height: 126%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(163, 230, 53, 0.78) 0%,
-    rgba(74, 222, 128, 0.45) 42%,
-    rgba(22, 101, 52, 0.18) 68%,
-    transparent 100%
-  );
-  box-shadow: 0 0 26px rgba(163, 230, 53, 0.52);
+  background: #124e36;
+  border: none;
+  box-shadow: none;
+  z-index: 1;
+  will-change: opacity;
+}
+
+.journey-stone-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
   z-index: 2;
-  will-change: transform, opacity;
 }
 
 .journey-card-slot {
   position: absolute;
   width: clamp(250px, 24vw, 330px);
   z-index: 4;
-  will-change: transform, opacity;
+  will-change: opacity;
 }
 
 .journey-card-slot--right {
@@ -83,67 +96,80 @@
   filter: drop-shadow(0 12px 24px rgba(10, 28, 17, 0.25));
 }
 
+.journey-road__path0 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 5;
+  pointer-events: none;
+  will-change: opacity;
+}
+
 .journey-awards-mobile {
   display: none;
 }
 
-.journey-award-card__logo-wrap {
-  flex: 0 0 76px;
-  height: 76px;
-  border-radius: 10px;
-  background: #ffffff;
+.journey-award-mobile-head {
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 8px;
-  overflow: hidden;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
 
-.journey-award-card__logo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.journey-award-card__body {
-  flex: 1;
-  min-width: 0;
-}
-
-.journey-award-card__title {
-  margin: 0 0 8px;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: #ffffff;
-}
-
-.journey-award-card__hosts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.journey-award-card__host-pill {
-  font-size: 11px;
-  line-height: 1.2;
-  padding: 4px 8px;
+.journey-award-mobile-step {
+  display: inline-block;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #e9f5ee;
+  background: #e9f5ee;
+  color: #173c25;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.journey-award-mobile-stone {
+  width: 34px;
+  aspect-ratio: 216 / 196;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.journey-award-mobile-fade {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.journey-award-mobile-svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-inline: auto;
 }
 
 @media (max-width: 900px) {
   .journey-path-stage {
     min-height: auto;
-    padding-bottom: 32px;
+    padding-bottom: 36px;
   }
 
   .journey-road__viewport {
     position: relative;
     height: auto;
+    aspect-ratio: 16 / 10;
   }
 
+  .journey-road__bg {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 72%;
+  }
+
+  .journey-road__path0,
   .journey-road__glows,
   .journey-road__cards {
     display: none;
@@ -151,24 +177,26 @@
 
   .journey-awards-mobile {
     display: grid;
-    gap: 14px;
-    padding: 20px 16px 0;
+    gap: 18px;
+    padding: 20px 14px 0;
+    max-width: 520px;
+    margin-inline: auto;
   }
 
   .journey-award-mobile-card {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
-    padding: 14px;
-    border-radius: 14px;
-    background: #173c25;
-    color: #ffffff;
+    padding: 12px;
+    border-radius: 16px;
+    background: #f5f9f6;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .journey-path-stage {
     min-height: auto;
+    padding-bottom: 36px;
   }
 
   .journey-road__viewport {
@@ -183,17 +211,16 @@
 
   .journey-awards-mobile {
     display: grid;
-    gap: 14px;
+    gap: 20px;
     padding: 20px 16px;
   }
 
   .journey-award-mobile-card {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
-    padding: 14px;
-    border-radius: 14px;
-    background: #173c25;
-    color: #ffffff;
+    padding: 12px;
+    border-radius: 16px;
+    background: #f5f9f6;
   }
 }

@@ -360,6 +360,10 @@
 }
 
 @media (max-width: 960px) {
+  .navbar-wrap {
+    top: 10px;
+    padding-inline: 12px;
+  }
 
   .navbar__pill,
   .navbar__cta--desktop {
@@ -371,9 +375,14 @@
   }
 
   .navbar {
-    height: 64px;
-    padding-inline: 16px;
+    height: 60px;
+    padding-inline: 14px;
     border-radius: 28px;
+  }
+
+  .navbar__logo-img,
+  .navbar__logo-emblem {
+    height: 28px;
   }
 
   .navbar__mobile {
@@ -381,11 +390,13 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 10px;
-    padding: 16px;
-    border-radius: 24px;
+    margin-top: 8px;
+    padding: 14px;
+    border-radius: 22px;
     background: #ffffff;
     box-shadow: var(--shadow-nav);
+    max-height: calc(100svh - 88px);
+    overflow-y: auto;
   }
 
   .navbar__mobile-link {

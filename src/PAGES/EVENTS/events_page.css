@@ -473,7 +473,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 305px;
+  top: 235px;
   width: 100%;
   height: auto;
   max-height: 240px;
@@ -497,10 +497,10 @@
 
 .vithara-grid__book {
   position: absolute;
-  left: 50%;
-  bottom: 36px;
+  left: 48%;
+  bottom: 10px;
   transform: translateX(-50%);
-  width: 148px;
+  width: 156px;
   height: auto;
   pointer-events: none;
   z-index: 3;

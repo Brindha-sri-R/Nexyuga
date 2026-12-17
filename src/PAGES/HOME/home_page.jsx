@@ -555,33 +555,22 @@ export default function HomePage({ onNavigate }) {
 
         <div className="home-supporters__marquee">
           <div className="home-supporters__track">
-            {supporterLoop.map((partner, idx) => (
+            {[...ASSETS.home.supporters, ...ASSETS.home.supporters].map((src, idx) => (
               <div
-                key={`${partner.name}-${idx}`}
-                className="home-supporters__logo-box home-supporters__partner-badge"
+                key={`supporter-${idx}`}
+                className="home-supporters__logo-box"
               >
-                {partner.image ? (
-                  <img
-                    src={partner.image}
-                    alt={`${partner.name} ${partner.sub}`}
-                    style={{
-                      maxHeight: '56px',
-                      maxWidth: '150px',
-                      width: 'auto',
-                      height: 'auto',
-                      objectFit: 'contain',
-                    }}
-                  />
-                ) : (
-                  <>
-                    <span className="home-supporters__partner-name">
-                      {partner.name}
-                    </span>
-                    <span className="home-supporters__partner-sub">
-                      {partner.sub}
-                    </span>
-                  </>
-                )}
+                <img
+                  src={src}
+                  alt={`Nexyuga ecosystem supporter ${(idx % ASSETS.home.supporters.length) + 1}`}
+                  style={{
+                    maxHeight: '56px',
+                    maxWidth: '150px',
+                    width: 'auto',
+                    height: 'auto',
+                    objectFit: 'contain',
+                  }}
+                />
               </div>
             ))}
           </div>

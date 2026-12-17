@@ -70,7 +70,7 @@ export default function Navbar({ activePage, onNavigate }) {
       <nav
         className={`navbar ${activePage === 'careers' ? 'navbar--dark' : ''} ${
           isHomeTop ? 'navbar--home-top' : ''
-        } ${scrolled ? 'navbar--scrolled' : ''}`}
+        }`}
         aria-label="Main navigation"
       >
         <a
@@ -84,7 +84,7 @@ export default function Navbar({ activePage, onNavigate }) {
           {!logoError ? (
             <span className="navbar__logo-img-wrap">
               <img
-                src={scrolled ? ASSETS.brand.nexyugaMark : ASSETS.brand.nexyugaLogo}
+                src={ASSETS.brand.nexyugaLogo}
                 alt="Nexyuga"
                 className="navbar__logo-img"
                 onError={() => setLogoError(true)}
@@ -181,7 +181,7 @@ export default function Navbar({ activePage, onNavigate }) {
             }`}
           onClick={(e) => {
             e.preventDefault();
-            handleNav('careers');
+            handleSelect('careers', e);
           }}
         >
           {ctaLabel}
@@ -201,7 +201,9 @@ export default function Navbar({ activePage, onNavigate }) {
       {menuOpen && (
         <div className="navbar__mobile">
           {NAV_ITEMS.map((item) => {
-            const isActive = item.id === activePage;
+            const isActive =
+              item.id === activePage ||
+              (item.id === 'products' && activePage === 'product-2');
             return (
               <div key={item.id} className="navbar__mobile-group">
                 <button
@@ -244,7 +246,7 @@ export default function Navbar({ activePage, onNavigate }) {
             className="navbar__cta"
             onClick={(e) => {
               e.preventDefault();
-              handleNav('careers');
+              handleSelect('careers', e);
             }}
           >
             {ctaLabel}
