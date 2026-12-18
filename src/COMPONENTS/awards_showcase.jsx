@@ -53,8 +53,8 @@ export default function AwardsShowcase() {
       const cards = cardRefs.current.filter(Boolean);
       const path0 = path0Ref.current;
 
-      gsap.set(glows, { autoAlpha: 0 });
-      gsap.set(cards, { autoAlpha: 0 });
+      gsap.set(glows, { autoAlpha: 0, scale: 0.9 });
+      gsap.set(cards, { autoAlpha: 0, scale: 0.96 });
       if (path0) gsap.set(path0, { autoAlpha: 1 });
       gsap.set(camera, {
         x: 0,
@@ -103,41 +103,8 @@ export default function AwardsShowcase() {
       // Resting label 0: Initial wide road composition
       tl.addLabel('intro');
 
-      MILESTONES.forEach((m, idx) => {
-        const glow = glows[idx];
-        const card = cards[idx];
-        if (!glow || !card) return;
-
-        // Fade out our_journey_path_0.svg as camera leaves starting stage for Stone 1
-        if (idx === 0 && path0) {
-          tl.to(path0, {
-            autoAlpha: 0,
-            duration: 0.45,
-            ease: 'power1.inOut',
-          });
-        }
-
-        // Fade out previous milestone card & stone shade smoothly as camera leaves
-        if (idx > 0) {
-          const prevGlow = glows[idx - 1];
-          const prevCard = cards[idx - 1];
-          tl.to(prevCard, {
-            autoAlpha: 0,
-            duration: TRANSITION.cardFade,
-            ease: 'power1.inOut',
-          });
-          tl.to(
-            prevGlow,
-            {
-              autoAlpha: 0,
-              duration: TRANSITION.cardFade,
-              ease: 'power1.inOut',
-            },
-            '<'
-          );
-        }
-
-        // Camera travels along winding road curve towards stone
+      const addMilestoneStep = (m, glow, card) => {
+        // 1. Camera approaches stone along winding road curve
         if (m.via) {
           tl.to(camera, {
             x: () => getPointTransform(m.via.sx, m.via.sy, m.via.zoom, m.side).x,
@@ -148,6 +115,7 @@ export default function AwardsShowcase() {
           });
         }
 
+        // 2. Camera smoothly settles at stone
         tl.to(camera, {
           x: () => getPointTransform(m.sx, m.sy, m.zoom, m.side).x,
           y: () => getPointTransform(m.sx, m.sy, m.zoom, m.side).y,
@@ -155,53 +123,79 @@ export default function AwardsShowcase() {
           duration: TRANSITION.approach,
           ease: 'power2.out',
         });
-
-        // Camera settles
         tl.to({}, { duration: TRANSITION.settle });
 
-        // Dark-green shade behind stone & award card fade in smoothly
+        // 3. Green glow fades in
         tl.to(glow, {
           autoAlpha: 1,
+          scale: 1,
           duration: TRANSITION.circleFade,
           ease: 'power1.inOut',
         });
 
+        // 4. Award card fades in with subtle scale transition
         tl.to(
           card,
           {
             autoAlpha: 1,
+            scale: 1,
             duration: TRANSITION.cardFade,
             ease: 'power1.inOut',
           },
           '-=0.35'
         );
 
-        // Resting snap label on this milestone
+        // 5. Milestone hold with subtle glow pulse
         tl.addLabel(`milestone-${m.id}`);
-        tl.to({}, { duration: TRANSITION.milestoneHold });
-      });
+        tl.to(glow, {
+          scale: 1.08,
+          duration: TRANSITION.milestoneHold * 0.5,
+          ease: 'sine.inOut',
+        });
+        tl.to(glow, {
+          scale: 1,
+          duration: TRANSITION.milestoneHold * 0.5,
+          ease: 'sine.inOut',
+        });
 
-      // After 8th award: fade out Card 8 & highlight, return camera to starting stage (path_0)
-      const lastGlow = glows[MILESTONES.length - 1];
-      const lastCard = cards[MILESTONES.length - 1];
-      if (lastCard) {
-        tl.to(lastCard, {
+        // 6. Card fades out smoothly before next camera movement
+        tl.to(card, {
           autoAlpha: 0,
+          scale: 0.96,
           duration: TRANSITION.cardFade,
           ease: 'power1.inOut',
         });
-      }
-      if (lastGlow) {
+
+        // 7. Green glow fades out
         tl.to(
-          lastGlow,
+          glow,
           {
             autoAlpha: 0,
+            scale: 0.9,
             duration: TRANSITION.circleFade,
             ease: 'power1.inOut',
           },
-          '-=0.2'
+          '-=0.35'
         );
+      };
+
+      // Fade out our_journey_path_0.svg as camera leaves starting stage
+      if (path0) {
+        tl.to(path0, {
+          autoAlpha: 0,
+          duration: 0.45,
+          ease: 'power1.inOut',
+        });
       }
+
+      MILESTONES.forEach((m, idx) => {
+        const glow = glows[idx];
+        const card = cards[idx];
+        if (!glow || !card) return;
+        addMilestoneStep(m, glow, card);
+      });
+
+      // Return camera to starting stage (path_0) after 8th milestone completes
       tl.to(camera, {
         x: 0,
         y: 0,
@@ -222,7 +216,17 @@ export default function AwardsShowcase() {
       }
       tl.addLabel('outro');
 
-      return () => {
+      const handleExitAnimation = () => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const nextSection = stage.closest('.journey-slide--path')?.nextElementSibling;
+    const targetTop = nextSection
+      ? nextSection.getBoundingClientRect().top + window.scrollY
+      : stage.getBoundingClientRect().top + window.scrollY + stage.offsetHeight;
+    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+  };
+
+  return () => {
         tl.kill();
       };
     });
@@ -257,6 +261,16 @@ export default function AwardsShowcase() {
       mm.revert();
     };
   }, []);
+
+  const handleExitAnimation = () => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const st = ScrollTrigger.getAll().find((trigger) => trigger.trigger === stage);
+    const stageTop = st
+      ? st.start
+      : Math.max(0, stage.getBoundingClientRect().top + window.scrollY);
+    window.scrollTo({ top: stageTop, behavior: 'smooth' });
+  };
 
   return (
     <section
@@ -330,6 +344,25 @@ export default function AwardsShowcase() {
           className="journey-road__path0"
           loading="eager"
         />
+
+        <button
+          type="button"
+          className="journey-exit-btn"
+          onClick={handleExitAnimation}
+          aria-label="Exit journey animation and continue scrolling"
+          title="Exit animation and continue scrolling"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M19 12H5M11 6l-6 6 6 6"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>Back</span>
+        </button>
       </div>
 
       {/* Mobile & Reduced-Motion Vertical Milestone Sequence */}

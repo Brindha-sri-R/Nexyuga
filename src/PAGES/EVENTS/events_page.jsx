@@ -49,8 +49,8 @@ const IMPACT_ICONS = {
 
 export default function EventsPage({ onNavigate }) {
   const heroImages = [
-    '/images/events_background%20(2).svg',
-    '/images/events_background%20(2).svg',
+    '/images/events_background.svg',
+    '/images/events_background.svg',
   ];
   const statsRef = useRef(null);
 

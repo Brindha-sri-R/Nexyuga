@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import ProductContactForm from '../../COMPONENTS/product_contact_form';
 
 export default function ProductTwoPage() {
   const iframeRef = useRef(null);
@@ -46,6 +47,7 @@ export default function ProductTwoPage() {
           overflow: 'hidden',
         }}
       />
+      <ProductContactForm defaultProduct="knotknex" />
     </div>
   );
 }

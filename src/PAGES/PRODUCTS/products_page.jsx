@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
-import { gsap, prefersReducedMotion } from '../../COMPONENTS/gsap_helpers';
+import { prefersReducedMotion } from '../../COMPONENTS/gsap_helpers';
 import {
   BookOpenIcon,
   CompassIcon,
@@ -8,6 +8,7 @@ import {
 } from '../../COMPONENTS/icons';
 import Marquee from '../../COMPONENTS/marquee';
 import PillBadge from '../../COMPONENTS/pill_badge';
+import ProductContactForm from '../../COMPONENTS/product_contact_form';
 import ScrollReveal from '../../COMPONENTS/scroll_reveal';
 import SmartImage from '../../COMPONENTS/smart_image';
 import { ASSETS } from '../../DATA/assets';
@@ -64,46 +65,58 @@ function renderEnvSlideIcon(id) {
   return <BookOpenIcon size={46} color="#7B6A5B" />;
 }
 
+const ENV_SLIDES_LOOP = [...ENV_SLIDES, ...ENV_SLIDES, ...ENV_SLIDES];
+const ENV_LOOP_BASE = ENV_SLIDES.length; // 3 (middle copy: indices 3, 4, 5)
+const ENV_STEP_MS = 5600;
+const ENV_TRANSITION_MS = 1850;
+
 // Standard 6-dot Braille grid order: left column (1,2,3), right column (4,5,6)
 const BRAILLE_GRID_DOTS = [1, 4, 2, 5, 3, 6];
 
 export default function ProductsPage({ onNavigate }) {
   const [letterIdx, setLetterIdx] = useState(0);
-  const [slideIdx, setSlideIdx] = useState(0);
-  const envSectionRef = useRef(null);
+  const [trackIdx, setTrackIdx] = useState(ENV_LOOP_BASE);
+  const [isInstant, setIsInstant] = useState(false);
 
   const currentLetter = BRAILLE_LETTERS[letterIdx];
+  const slideIdx = ((trackIdx % ENV_LOOP_BASE) + ENV_LOOP_BASE) % ENV_LOOP_BASE;
 
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
 
     const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % ENV_SLIDES.length);
-    }, 4200);
-
-    let ctx;
-    if (envSectionRef.current) {
-      ctx = gsap.context(() => {
-        gsap.to({}, {
-          scrollTrigger: {
-            trigger: envSectionRef.current,
-            start: 'top 70%',
-            end: 'bottom 30%',
-            scrub: true,
-            onUpdate: (self) => {
-              const nextIdx = Math.floor(self.progress * 3) % ENV_SLIDES.length;
-              setSlideIdx((prev) => (prev === nextIdx ? prev : nextIdx));
-            },
-          },
-        });
-      }, envSectionRef);
-    }
+      setIsInstant(false);
+      setTrackIdx((prev) => prev + 1);
+    }, ENV_STEP_MS);
 
     return () => {
       window.clearInterval(timer);
-      if (ctx) ctx.revert();
     };
   }, []);
+
+  useEffect(() => {
+    if (trackIdx < ENV_LOOP_BASE * 2) return undefined;
+
+    const resetTimer = window.setTimeout(() => {
+      setIsInstant(true);
+      setTrackIdx((prev) => prev - ENV_LOOP_BASE);
+    }, ENV_TRANSITION_MS);
+
+    return () => window.clearTimeout(resetTimer);
+  }, [trackIdx]);
+
+  useEffect(() => {
+    if (!isInstant) return undefined;
+    const raf = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setIsInstant(false));
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [isInstant]);
+
+  const selectSlide = (idx) => {
+    setIsInstant(false);
+    setTrackIdx(ENV_LOOP_BASE + idx);
+  };
 
   return (
     <div className="reveal">
@@ -111,31 +124,57 @@ export default function ProductsPage({ onNavigate }) {
       <section className="vithara-hero">
         <div className="container">
           <div className="vithara-hero__grid">
-            <div className="vithara-hero__content">
-              <PillBadge label="NEXYUGA PRODUCT · VITHARA" />
-              <h1 className="vithara-hero__title">
-                Learning Beyond Sight.
-                <span className="vithara-hero__italic">
-                  Exploring Through Touch.
+            <div className="vithara-hero__left">
+              <div className="vithara-hero__content">
+                <PillBadge label="NEXYUGA PRODUCT · VITHARA" />
+                <h1 className="vithara-hero__title">
+                  Learning Beyond Sight.
+                  <span className="vithara-hero__italic">
+                    Exploring Through Touch.
+                  </span>
+                </h1>
+                <p className="vithara-hero__desc">
+                  Vithara combines tactile Braille and synchronized audio to make
+                  learning more accessible for visually impaired learners.
+                </p>
+                <div className="vithara-hero__actions">
+                  <ActionButton
+                    label="Explore Vithara"
+                    variant="green"
+                    href="#vithara-book-demo"
+                  />
+                  <a href="#product-contact" className="btn-outline-pill">
+                    Enquire About Vithara
+                  </a>
+                </div>
+                <span className="vithara-hero__caption">
+                  Touch · Listen · Learn
                 </span>
-              </h1>
-              <p className="vithara-hero__desc">
-                Vithara combines tactile Braille and synchronized audio to make
-                learning more accessible for visually impaired learners.
-              </p>
-              <div className="vithara-hero__actions">
-                <ActionButton
-                  label="Explore Vithara"
-                  variant="green"
-                  href="#vithara-book-demo"
-                />
-                <a href="#footer-cta" className="btn-outline-pill">
-                  Enquire About Vithara
-                </a>
               </div>
-              <span className="vithara-hero__caption">
-                Touch · Listen · Learn
-              </span>
+
+              <div className="vithara-pillars">
+                <div className="vithara-pillar">
+                  <span className="vithara-pillar__icon" aria-hidden="true">
+                    <CompassIcon size={20} color="#2E5E3B" />
+                  </span>
+                  <h2 className="vithara-pillar__title">Touch</h2>
+                  <p className="vithara-pillar__desc">Explore tactile content</p>
+                </div>
+                <div className="vithara-pillar">
+                  <span className="vithara-pillar__icon" aria-hidden="true">
+                    <HeadphonesIcon size={20} color="#2E5E3B" />
+                  </span>
+                  <h2 className="vithara-pillar__title">Listen</h2>
+                  <p className="vithara-pillar__desc">Hear synchronized audio</p>
+                </div>
+                <div className="vithara-pillar">
+                  <span className="vithara-pillar__icon" aria-hidden="true">
+                    <BookOpenIcon size={20} color="#2E5E3B" />
+                  </span>
+                  <h2 className="vithara-pillar__title">Learn</h2>
+                  <p className="vithara-pillar__desc">Build understanding</p>
+                </div>
+              </div>
             </div>
 
             <div className="vithara-hero__media-wrap">
@@ -151,30 +190,6 @@ export default function ProductsPage({ onNavigate }) {
                 <span>Tactile + Audio Learning</span>
                 <span>01 / 04</span>
               </div>
-            </div>
-          </div>
-
-          <div className="vithara-pillars">
-            <div className="vithara-pillar">
-              <span className="vithara-pillar__icon" aria-hidden="true">
-                <CompassIcon size={20} color="#2E5E3B" />
-              </span>
-              <h2 className="vithara-pillar__title">Touch</h2>
-              <p className="vithara-pillar__desc">Explore tactile content</p>
-            </div>
-            <div className="vithara-pillar">
-              <span className="vithara-pillar__icon" aria-hidden="true">
-                <HeadphonesIcon size={20} color="#2E5E3B" />
-              </span>
-              <h2 className="vithara-pillar__title">Listen</h2>
-              <p className="vithara-pillar__desc">Hear synchronized audio</p>
-            </div>
-            <div className="vithara-pillar">
-              <span className="vithara-pillar__icon" aria-hidden="true">
-                <BookOpenIcon size={20} color="#2E5E3B" />
-              </span>
-              <h2 className="vithara-pillar__title">Learn</h2>
-              <p className="vithara-pillar__desc">Build understanding</p>
             </div>
           </div>
         </div>
@@ -295,7 +310,7 @@ export default function ProductsPage({ onNavigate }) {
       </section>
 
       {/* Adaptive Learning */}
-      <section className="vithara-section" id="vithara-env" ref={envSectionRef}>
+      <section className="vithara-section" id="vithara-env">
         <div className="container">
           <ScrollReveal className="adaptive-header" variant="up">
             <div className="adaptive-header__eyebrow">
@@ -318,16 +333,20 @@ export default function ProductsPage({ onNavigate }) {
             <div
               className="adaptive-card__stage"
               aria-live="polite"
-              style={{ '--slide-idx': slideIdx }}
+              style={{ '--track-idx': trackIdx }}
             >
-              <div className="adaptive-card__track">
-                {ENV_SLIDES.map((slide, idx) => {
-                  const isActive = idx === slideIdx;
+              <div
+                className={`adaptive-card__track ${
+                  isInstant ? 'adaptive-card__track--instant' : ''
+                }`}
+              >
+                {ENV_SLIDES_LOOP.map((slide, idx) => {
+                  const isActive = idx === trackIdx;
                   return (
                     <button
-                      key={slide.id}
+                      key={`${slide.id}-${idx}`}
                       type="button"
-                      onClick={() => setSlideIdx(idx)}
+                      onClick={() => selectSlide(idx % ENV_LOOP_BASE)}
                       className={`adaptive-card__slide ${
                         isActive
                           ? 'adaptive-card__slide--active'
@@ -356,13 +375,15 @@ export default function ProductsPage({ onNavigate }) {
                     idx === slideIdx ? 'adaptive-card__dot--active' : ''
                   }`}
                   aria-label={`Show ${slide.title}`}
-                  onClick={() => setSlideIdx(idx)}
+                  onClick={() => selectSlide(idx)}
                 />
               ))}
             </div>
           </ScrollReveal>
         </div>
       </section>
+
+      <ProductContactForm defaultProduct="vithara" />
     </div>
   );
 }

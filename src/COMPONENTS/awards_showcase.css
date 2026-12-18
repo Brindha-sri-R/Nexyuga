@@ -55,15 +55,19 @@
   position: absolute;
   left: 50%;
   top: 58%;
-  width: 156%;
-  height: 126%;
+  width: 162%;
+  height: 132%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: #124e36;
-  border: none;
-  box-shadow: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(18, 78, 54, 0.92) 0%,
+    rgba(22, 101, 52, 0.65) 56%,
+    rgba(22, 101, 52, 0) 78%
+  );
+  box-shadow: 0 0 24px rgba(74, 222, 128, 0.32);
   z-index: 1;
-  will-change: opacity;
+  will-change: transform, opacity;
 }
 
 .journey-stone-svg {
@@ -106,6 +110,40 @@
   z-index: 5;
   pointer-events: none;
   will-change: opacity;
+}
+
+.journey-exit-btn {
+  position: absolute;
+  right: clamp(20px, 3vw, 36px);
+  bottom: clamp(20px, 3vw, 32px);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  border: 1px solid rgba(159, 232, 112, 0.45);
+  background: rgba(23, 58, 37, 0.9);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 10px 26px rgba(9, 31, 20, 0.28);
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.journey-exit-btn:hover {
+  background: #173a25;
+  border-color: #9fe870;
+  transform: translateY(-2px);
+}
+
+.journey-exit-btn:focus-visible {
+  outline: 2px solid #9fe870;
+  outline-offset: 2px;
 }
 
 .journey-awards-mobile {

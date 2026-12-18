@@ -20,7 +20,7 @@ const VALID_PAGES = new Set([
 
 function getPageFromHash() {
   const hash = window.location.hash.replace('#', '');
-  return VALID_PAGES.has(hash) ? hash : 'our-journey';
+  return VALID_PAGES.has(hash) ? hash : 'home';
 }
 
 export default function App() {
@@ -42,7 +42,7 @@ export default function App() {
   }, []);
 
   const handleNavigate = (page) => {
-    const target = VALID_PAGES.has(page) ? page : 'our-journey';
+    const target = VALID_PAGES.has(page) ? page : 'home';
     if (target === activePage) return;
     window.location.hash = target;
     setActivePage(target);
@@ -61,8 +61,10 @@ export default function App() {
         return <EventsPage onNavigate={handleNavigate} />;
       case 'careers':
         return <CareersPage />;
-      default:
+      case 'our-journey':
         return <OurJourneyPage onNavigate={handleNavigate} />;
+      default:
+        return <HomePage onNavigate={handleNavigate} />;
     }
   };
 

@@ -35,7 +35,7 @@
   font-family: var(--font-sans);
   font-size: var(--fs-base);
   font-weight: var(--fw-regular);
-  line-height: var(--lh-base);
+  line-height: 1.65;
   color: var(--color-text-secondary);
 }
 

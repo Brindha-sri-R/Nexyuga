@@ -63,10 +63,10 @@
 
   --fs-xs: 12px;
   --fs-sm: 14px;
-  --fs-base: 16px;
+  --fs-base: clamp(16.5px, 1.35vw, 18.5px);
   --fs-lg: 20px;
   --fs-xl: 24px;
-  --fs-h2: clamp(28px, 3.4vw, 36px);
+  --fs-h2: clamp(28px, 3.6vw, 40px);
   --fs-hero: clamp(32px, 4.6vw, 48px);
 
   --lh-tight: 1.15;

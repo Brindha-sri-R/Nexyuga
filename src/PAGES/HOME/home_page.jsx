@@ -19,19 +19,6 @@ const IMPACT_STATS = [
   { value: '100%', label: 'INCLUSIVITY' },
 ];
 
-const MISSION_VISION_PILLARS = [
-  {
-    eyebrow: 'OUR MISSION',
-    title: 'Better Opportunities Begin With Better Solutions',
-    desc: 'Human-centred, affordable products for daily independence.',
-  },
-  {
-    eyebrow: 'OUR VISION',
-    title: 'Building Products for a More Inclusive World',
-    desc: 'Making accessibility part of everyday learning and growth.',
-  },
-];
-
 const WHAT_WE_DO_SLIDES = [
   {
     id: 'vithara',
@@ -275,31 +262,36 @@ export default function HomePage({ onNavigate }) {
 
             <ScrollReveal className="home-about__content" variant="right">
               <p className="home-about__text">
-                Nexyuga Innovations is driven by a clear mission and vision:
-                everyone deserves equal opportunities to learn, grow, and live
-                independently. We create inclusive products and accessible
-                technologies that address real-world challenges faced by
-                specially-abled individuals, turning everyday barriers into
-                meaningful possibilities through innovation.
+                Nexyuga Innovations builds accessible assistive technology so
+                every individual can learn, grow, and live independently—turning
+                everyday barriers into meaningful possibilities.
               </p>
 
               <div className="home-about__highlights">
                 {[
                   {
-                    title: 'Human-Centred Assistive Design',
-                    desc: 'Built alongside educators and learners for real daily independence.',
+                    tag: '01',
+                    title: 'Human-Centred Design',
+                    desc: 'Co-created with learners and educators.',
                   },
                   {
-                    title: 'Tactile, Braille & Audio Learning',
-                    desc: 'Multi-sensory tools that make foundational education intuitive.',
+                    tag: '02',
+                    title: 'Tactile & Audio Learning',
+                    desc: 'Intuitive Braille and voice-guided tools.',
                   },
                   {
-                    title: 'Community-Driven Inclusion',
-                    desc: 'Connecting specially-abled talent with meaningful opportunities.',
+                    tag: '03',
+                    title: 'Accessible Infrastructure',
+                    desc: 'Affordable products built for daily life.',
+                  },
+                  {
+                    tag: '04',
+                    title: 'Inclusive Community',
+                    desc: 'Connecting talent with real opportunities.',
                   },
                 ].map((item) => (
                   <div key={item.title} className="home-about__highlight-card">
-                    <span className="home-about__highlight-dot" aria-hidden="true" />
+                    <span className="home-about__highlight-tag">{item.tag}</span>
                     <div>
                       <h3 className="home-about__highlight-title">{item.title}</h3>
                       <p className="home-about__highlight-desc">{item.desc}</p>
@@ -416,43 +408,40 @@ export default function HomePage({ onNavigate }) {
             {/* Sweeping Lime Ribbon with Curved Text */}
             <svg
               className="home-mv__ribbon"
-              viewBox="0 0 1000 220"
+              viewBox="0 0 1200 260"
               fill="none"
               aria-hidden="true"
             >
               <defs>
                 <path
                   id="mvRibbonCurve"
-                  d="M40,178 C210,205 375,165 505,108 C635,52 795,28 960,68"
+                  d="M-30,215 C240,250 440,195 600,130 C760,65 960,30 1230,72"
                 />
               </defs>
               <path
-                d="M40,178 C210,205 375,165 505,108 C635,52 795,28 960,68"
+                d="M-30,215 C240,250 440,195 600,130 C760,65 960,30 1230,72"
                 stroke="#9FE870"
-                strokeWidth="38"
+                strokeWidth="56"
                 strokeLinecap="butt"
               />
-              <text className="home-mv__ribbon-text" dy="6">
-                <textPath href="#mvRibbonCurve" startOffset="4%">
+              <text className="home-mv__ribbon-text" dy="7">
+                <textPath href="#mvRibbonCurve" startOffset="6%">
                   Let&apos;s Make Change Together. &nbsp;•&nbsp; Inclusive Innovation For Every Ability. &nbsp;•&nbsp; Let&apos;s Make Change Together.
                 </textPath>
               </text>
             </svg>
 
-            {/* Top-left floating pill */}
-            <div className="home-mv__pill">
-              <span className="home-mv__pill-icon" aria-hidden="true">
-                <StarburstBadge size={18} />
+            {/* Left White Mission Card */}
+            <div className="home-mv__note home-mv__note--left">
+              <span className="home-mv__note-icon" aria-hidden="true">
+                <StarburstBadge size={24} />
               </span>
-              <span className="home-mv__pill-text">
-                Equal opportunities to learn, grow, and live independently.
-              </span>
+              <span className="home-mv__note-label">Our Mission</span>
+              <p className="home-mv__note-text">
+                Better opportunities begin with better solutions — we design
+                human-centred, affordable assistive products for daily independence.
+              </p>
             </div>
-
-            {/* Mint Quote Mark */}
-            <span className="home-mv__quote" aria-hidden="true">
-              “
-            </span>
 
             {/* Center 6-Arm Starburst Photo Mask */}
             <div className="home-mv__starburst">
@@ -501,35 +490,18 @@ export default function HomePage({ onNavigate }) {
               </svg>
             </div>
 
-            {/* Right Floating White Vision Card */}
-            <div className="home-mv__note">
+            {/* Right White Vision Card */}
+            <div className="home-mv__note home-mv__note--right">
               <span className="home-mv__note-icon" aria-hidden="true">
                 <StarburstBadge size={24} />
               </span>
+              <span className="home-mv__note-label">Our Vision</span>
               <p className="home-mv__note-text">
                 We envision an inclusive society where accessible technology
                 empowers every ability without limitations.
               </p>
             </div>
           </ScrollReveal>
-
-          {/* 2-Column Horizontal Timeline */}
-          <div className="home-mv__timeline">
-            <div className="home-mv__timeline-line" aria-hidden="true" />
-            {MISSION_VISION_PILLARS.map((item, idx) => (
-              <ScrollReveal
-                key={item.eyebrow}
-                className="home-mv__pillar"
-                variant="up"
-                delay={idx * 90}
-              >
-                <span className="home-mv__pillar-eyebrow">{item.eyebrow}</span>
-                <span className="home-mv__pillar-dot" aria-hidden="true" />
-                <h3 className="home-mv__pillar-title">{item.title}</h3>
-                <p className="home-mv__pillar-desc">{item.desc}</p>
-              </ScrollReveal>
-            ))}
-          </div>
 
           <div className="home-mv__cta-wrap">
             <ActionButton

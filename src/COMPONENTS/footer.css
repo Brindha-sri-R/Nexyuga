@@ -1,9 +1,11 @@
 .footer {
+  margin-top: clamp(72px, 8vw, 120px);
   background: var(--green-primary);
   color: #fefefe;
   padding-top: 72px;
   padding-bottom: 40px;
   border-top: 1px solid rgba(1, 151, 178, 0.14);
+  scroll-snap-align: start;
 }
 
 @media (min-width: 1024px) {
